@@ -98,6 +98,10 @@ let
         "rsync *" = "deny";
         "history" = "deny";
         "history *" = "deny";
+        "systemctl" = "deny";
+        "systemctl *" = "deny";
+        "journalctl" = "deny";
+        "journalctl *" = "deny";
         "gh *" = "ask";
         "git *" = "ask";
         "git add" = "allow";

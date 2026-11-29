@@ -5,7 +5,7 @@
 }:
 
 let
-  day = "Sat";
+  days = "Tue,Sat";
   time = "06:15";
   LogFilterPatterns = "~: Not supported file type$";
 in
@@ -37,7 +37,7 @@ in
 
     scanner = {
       enable = true;
-      interval = "${day} *-*-* ${time}:00";
+      interval = "${days} *-*-* ${time}:00";
       scanDirectories = [
         "/home"
         "/root"

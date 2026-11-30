@@ -12,4 +12,8 @@ _:
     home = "/mnt/media/Pictures";
     createHome = true;
   };
+
+  homelab.backup.scripts.immich = ''
+    pg_dump_local immich
+  '';
 }

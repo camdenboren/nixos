@@ -6,4 +6,8 @@
     database.createLocally = true;
     secrets.HBOX_AUTH_API_KEY_PEPPER = config.sops.secrets.homebox.path;
   };
+
+  homelab.backup.scripts.homebox = ''
+    pg_dump_local homebox
+  '';
 }

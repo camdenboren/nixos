@@ -554,4 +554,29 @@ in
     };
     wantedBy = [ "multi-user.target" ];
   };
+
+  homelab.backup.scripts.readest = ''
+    readest_tmp="$(tmpdir "$SERVICES_PATH/.readest-tmp.XXXXXX")"
+    trap 'rm -rf -- "$readest_tmp"' EXIT
+
+    pg_dump_container supabase-db supabase_admin postgres \
+      "$readest_tmp/readest.sql"
+    # db-config holds the pgsodium key created by the Supabase image.
+    podman_volume_backup readest_db-config \
+      "$readest_tmp/readest_db-config.tar"
+    rustfs_user="$(${pkgs.podman}/bin/podman exec readest-rustfs \
+      printenv MINIO_ROOT_USER)"
+    rustfs_pass="$(${pkgs.podman}/bin/podman exec readest-rustfs \
+      printenv MINIO_ROOT_PASSWORD)"
+    RCLONE_CONFIG_RUSTFS_TYPE=s3 \
+    RCLONE_CONFIG_RUSTFS_PROVIDER=Minio \
+    RCLONE_CONFIG_RUSTFS_ENDPOINT=http://127.0.0.1:9000 \
+    RCLONE_CONFIG_RUSTFS_ACCESS_KEY_ID="$rustfs_user" \
+    RCLONE_CONFIG_RUSTFS_SECRET_ACCESS_KEY="$rustfs_pass" \
+    RCLONE_CONFIG_RUSTFS_REGION=us-east-1 \
+      ${pkgs.rclone}/bin/rclone --config /dev/null copy \
+      --checksum \
+      rustfs:readest-files "$readest_tmp/rustfs"
+    tar_zst_dir "$readest_tmp" "$SERVICES_PATH/readest.tar.zst"
+  '';
 }

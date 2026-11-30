@@ -88,4 +88,13 @@ in
     "NODE_EXTRA_CA_CERTS=${../../../../../../common/sys/dot/acme/home-local.pem}";
 
   environment.systemPackages = [ pkgs.outline-export ];
+
+  homelab.backup.scripts.outline = ''
+    ${pkgs.outline-export}/bin/outline-export \
+      --url "https://notes.home.local" \
+      --export-path "$SERVICES_PATH/Outline-export.json.zip" \
+      --format json
+    chown camdenboren "$SERVICES_PATH/Outline-export.json.zip"
+    pg_dump_local outline
+  '';
 }

@@ -22,4 +22,9 @@
       ZO_COMPACT_DATA_RETENTION_DAYS = 7;
     };
   };
+
+  homelab.backup.scripts.openobserve = ''
+    sqlite_backup /var/lib/openobserve/db/metadata.sqlite \
+      "$SERVICES_PATH/openobserve.sqlite"
+  '';
 }

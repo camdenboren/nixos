@@ -324,4 +324,11 @@ in
     };
     wantedBy = [ "multi-user.target" ];
   };
+
+  homelab.backup.scripts.penpot = ''
+    pg_dump_container penpot-penpot-postgres penpot penpot \
+      "$SERVICES_PATH/penpot_penpot_postgres.sql"
+    podman_volume_backup penpot_penpot_assets \
+      "$SERVICES_PATH/penpot_penpot_assets.tar"
+  '';
 }

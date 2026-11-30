@@ -94,9 +94,16 @@ file.zim` from that directory. Penpot persists assets and PostgreSQL data in
 
 ## Backups
 
-- [backup.nix](backup.nix) defines the `backup.service` (root) oneshot, mirroring media, documents,
-  and service exports/dumps to the offline USB drive. Ntfy reports
-  success/failure; secrets live in `/run/secrets/backup`.
+- [backup.nix](backup.nix) defines the `backup.service` (root) oneshot and
+  shared shell helpers, mirroring media, documents, and service
+  exports/dumps to the offline USB drive. Ntfy reports success/failure;
+  secrets live in `/run/secrets/backup`.
+- Each service owns its commands in `homelab.backup.scripts.<name>`; jobs run in
+  `homelab.backup.scriptPriority` order (lower first, then attribute name), each
+  in its own subshell. Helpers include `rsync_mirror`, `sqlite_backup`,
+  `pg_dump_local`, `pg_dump_container`, `podman_volume_backup`, `tar_gz_dir`,
+  and `tar_zst_dir`. Host-wide documents/media/Cemu jobs are declared in
+  [backup.nix](backup.nix) with priority 100 so service exports/dumps run first.
 - Hotplugging the drive fires a udev rule on its hardware `ID_SERIAL`
   (`backupSerial`) → `backup.service`. Fill that in from
   `udevadm info --query=property --name=/dev/sdX | grep '^ID_SERIAL'` on media

@@ -21,4 +21,14 @@
       ROCKET_LOG = "critical";
     };
   };
+
+  homelab.backup.scripts.vaultwarden = ''
+    vw_backup="$(tmpdir)"
+    trap 'rm -rf -- "$vw_backup"' EXIT
+
+    ${pkgs.gnutar}/bin/tar -C /var/lib/bitwarden_rs -cf - . \
+      | ${pkgs.gnutar}/bin/tar -C "$vw_backup" -xf -
+    pg_dump_local vaultwarden
+    tar_gz_dir "$vw_backup" "$SERVICES_PATH/vaultwarden.tar.gz"
+  '';
 }

@@ -65,6 +65,10 @@
           cp -f ${../usr/rice/icons/photos/photos.svg} $out/share/icons/Dracula/scalable/apps/photos.svg
 
           cp -f ${../usr/rice/icons/money/money-${rice}.svg} $out/share/icons/Dracula/scalable/apps/money.svg
+
+          cp -f ${../usr/rice/icons/log/log-${rice}.svg} $out/share/icons/Dracula/scalable/apps/log.svg
+
+          cp -f ${../usr/rice/icons/github/github-${rice}.svg} $out/share/icons/Dracula/scalable/apps/github.svg
         '';
       });
     })

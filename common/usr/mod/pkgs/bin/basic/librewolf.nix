@@ -355,12 +355,17 @@ in
   };
 
   # easiest way to add a new webapp is to
+  # 1. fill out the url and name below
+  # 2. generate an id via `uuidgen --random`
+  # 3. as needed, add riced icons w/ overlay integration for icon theme
+  #
+  # as a fallback (e.g., some are nontrivial in terms of
+  # startUrl/prefix), you can also just grab the fields from a
+  # manually created pwa
   # 1. install it via the default profile
-  # 2. copy the id, url, and name below
-  # 3. delete the files in
+  # 2. after copying the fields, delete the files in
   #   a. `.local/share/applications/`
   #   b. `.librewolf/camdenboren/taskbartabs/`
-  # 4. as needed, add riced icons w/ overlay integration for icon theme
   home.packages = lib.optionals isLinux [
     (mkWebApp {
       name = "Notes";
@@ -401,6 +406,16 @@ in
       name = "Money";
       id = "aaed0213-3c18-44c6-a002-2a0a819df9d3";
       url = "https://money.home.local/";
+    })
+    (mkWebApp {
+      name = "Log";
+      id = "836975d3-4c39-4027-bdbc-da3e4c5abbf1";
+      url = "https://log.home.local/";
+    })
+    (mkWebApp {
+      name = "GitHub";
+      id = "f5a1a307-938c-49aa-bf95-cc58d2312e1f";
+      url = "https://github.com/";
     })
   ];
 
@@ -459,6 +474,18 @@ in
                 hostname = "money.home.local";
                 startUrl = "https://money.home.local/";
                 id = "aaed0213-3c18-44c6-a002-2a0a819df9d3";
+              })
+              (mkTaskbarEntry {
+                name = "Log";
+                hostname = "log.home.local";
+                startUrl = "https://log.home.local/";
+                id = "836975d3-4c39-4027-bdbc-da3e4c5abbf1";
+              })
+              (mkTaskbarEntry {
+                name = "GitHub";
+                hostname = "github.com";
+                startUrl = "https://github.com/";
+                id = "f5a1a307-938c-49aa-bf95-cc58d2312e1f";
               })
             ];
           });

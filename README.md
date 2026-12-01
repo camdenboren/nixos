@@ -100,7 +100,7 @@ home-manager, and Linux audio
   - Intel i7 2600k
   - AMD Radeon RX 570
   - 500gb SSD + 12tb HDD storage
-  - 8gb memory
+  - 16gb memory
 
 ## License
 

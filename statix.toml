@@ -1,4 +1,5 @@
 ignore = [
+  "reference",
   "**/invokeai.nix",
   "**/penpot.nix",
   "**/readest.nix",

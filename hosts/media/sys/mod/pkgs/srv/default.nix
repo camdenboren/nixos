@@ -14,7 +14,7 @@
     ./homebox.nix
     ./homepage.nix
     ./immich.nix
-    ./jellyfin.nix
+    ./jellyfin
     ./kiwix.nix
     ./lubelogger.nix
     ./minica.nix

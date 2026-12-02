@@ -13,7 +13,7 @@ defaults, so keep those defaults aligned with this table when changing inputs.
 | ----------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | Base domain             | Homepage `:8082`                                    | [homepage.nix](homepage.nix)                                                                 |
 | `chat`                  | Open WebUI `:8080`                                  | [open-webui.nix](open-webui.nix); Ollama on media and `192.168.1.88:11434`                   |
-| `media`                 | Jellyfin `:8096`                                    | [jellyfin.nix](jellyfin.nix)                                                                 |
+| `media`                 | Jellyfin `:8096`                                    | [jellyfin/default.nix](jellyfin/default.nix)                                                 |
 | `photos`                | Immich `:2283`                                      | [immich.nix](immich.nix)                                                                     |
 | `archive`               | Kiwix `:9095`                                       | [kiwix.nix](kiwix.nix)                                                                       |
 | `notes`, `dex`          | Outline `:3000`, Dex `:5556`                        | [outline.nix](outline.nix); OIDC login                                                       |
@@ -40,9 +40,10 @@ defaults, so keep those defaults aligned with this table when changing inputs.
 daily timer, following playlist changes by re-reading them each run. In Jellyfin,
 run `systemctl start epg-guide` once, then add
 `https://media.home.local/epg/guide.xml` as an XMLTV provider and enable it for
-the tuners; its 24h `Refresh Guide` task picks up new guides and channels match
-by `tvg-id`. Unmatched channels (local affiliates, some Tubi-only) are logged and
-skipped.
+the tuners. Jellyfin's `Refresh Guide` task is configured to run daily at 11:05,
+five minutes after `epg-guide` starts, so it picks up each new guide; channels
+match by `tvg-id`. Unmatched channels (local affiliates, some Tubi-only) are
+logged and skipped.
 
 ## Healthchecks
 

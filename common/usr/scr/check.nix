@@ -23,7 +23,9 @@ pkgs.writeShellScriptBin "check" ''
   statix check
 
   echo -e "\033[1;33mdeadnix...\033[0m"
-  deadnix -f --exclude **/hardware-configuration.nix
+  deadnix -f --exclude \
+    reference \
+    **/hardware-configuration.nix
 
   echo -e "\033[1;33mnix flake...\033[0m"
   nix flake check

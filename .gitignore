@@ -1,6 +1,7 @@
 # gitignore
 *.DS_Store
 **/result*
+reference
 .vscode
 .zed
 **/http_cache.sqlite

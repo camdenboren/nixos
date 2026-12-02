@@ -1,10 +1,26 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  lib,
+  ...
+}:
 
 let
   baseDomain = "home.local";
-  baseURL = "http://127.0.0.1";
-  macURL = "http://192.168.1.93";
-  mainURL = "http://192.168.1.88";
+  ips = {
+    loopback = "::1";
+    tv = "100.108.6.126";
+    mac = "192.168.1.93";
+    main = "192.168.1.88";
+    media = "192.168.1.78";
+    localhost = "127.0.0.1";
+    phone = "100.106.23.29";
+  };
+  urls = {
+    mac = "http://${ips.mac}";
+    main = "http://${ips.main}";
+    base = "http://${ips.localhost}";
+  };
   ports = {
     dex = toString 5556;
     box = toString 7745;
@@ -51,6 +67,22 @@ let
     design = "design.${baseDomain}";
     archive = "archive.${baseDomain}";
   };
+
+  # leveraged via `extraConfig` to restrict access to vHosts based on ip
+  allClients = lib.attrValues ips;
+  sensitiveClients = [
+    ips.main
+    ips.media
+    ips.phone
+    ips.loopback
+    ips.localhost
+  ];
+  commonClients = sensitiveClients ++ [ ips.mac ];
+  allowFrom = addrs: lib.concatMapStringsSep "\n" (ip: "allow ${ip};") addrs + "\n" + "deny all;";
+  allAccess = allowFrom allClients;
+  commonAccess = allowFrom commonClients;
+  sensitiveAccess = allowFrom sensitiveClients;
+
   # not included in the existing recommendedProxySettings
   proxyHeaders = ''
     proxy_set_header X-Forwarded-Protocol $scheme;
@@ -73,6 +105,9 @@ in
     # number of sites
     appendHttpConfig = ''
       proxy_headers_hash_bucket_size 128;
+      # fail closed: any server/location that does not set its own `allow`/`deny`
+      # is denied by default
+      deny all;
     '';
 
     virtualHosts = {
@@ -80,9 +115,10 @@ in
         default = true;
         forceSSL = true;
         enableACME = true;
+        extraConfig = commonAccess;
         locations = {
           "/" = {
-            proxyPass = "${baseURL}:${ports.homepage}";
+            proxyPass = "${urls.base}:${ports.homepage}";
             extraConfig = proxyHeaders;
           };
         };
@@ -93,14 +129,16 @@ in
         addSSL = true;
         useACMEHost = baseDomain;
         globalRedirect = baseDomain;
+        extraConfig = commonAccess;
       };
 
       "${domains.chat}" = {
         forceSSL = true;
         useACMEHost = baseDomain;
+        extraConfig = sensitiveAccess;
         locations = {
           "/" = {
-            proxyPass = "${baseURL}:${ports.chat}";
+            proxyPass = "${urls.base}:${ports.chat}";
             proxyWebsockets = true;
             extraConfig = proxyHeaders;
           };
@@ -110,16 +148,17 @@ in
       "${domains.media}" = {
         forceSSL = true;
         useACMEHost = baseDomain;
+        extraConfig = allAccess;
         locations = {
           "/" = {
-            proxyPass = "${baseURL}:${ports.media}";
+            proxyPass = "${urls.base}:${ports.media}";
             extraConfig = proxyHeaders + ''
               proxy_buffering off;
             '';
           };
 
           "/socket" = {
-            proxyPass = "${baseURL}:${ports.media}";
+            proxyPass = "${urls.base}:${ports.media}";
             proxyWebsockets = true;
             extraConfig = proxyHeaders;
           };
@@ -138,9 +177,10 @@ in
       "${domains.sync}" = {
         forceSSL = true;
         useACMEHost = baseDomain;
+        extraConfig = sensitiveAccess;
         locations = {
           "/" = {
-            proxyPass = "${baseURL}:${ports.sync}";
+            proxyPass = "${urls.base}:${ports.sync}";
             extraConfig = proxyHeaders;
           };
         };
@@ -149,9 +189,10 @@ in
       "${domains.image}" = {
         forceSSL = true;
         useACMEHost = baseDomain;
+        extraConfig = sensitiveAccess;
         locations = {
           "/" = {
-            proxyPass = "${mainURL}:${ports.image}";
+            proxyPass = "${urls.main}:${ports.image}";
             extraConfig = proxyHeaders;
           };
         };
@@ -160,8 +201,9 @@ in
       "${domains.notes}" = {
         forceSSL = true;
         useACMEHost = baseDomain;
+        extraConfig = sensitiveAccess;
         locations."/" = {
-          proxyPass = "${baseURL}:${ports.notes}";
+          proxyPass = "${urls.base}:${ports.notes}";
           proxyWebsockets = true;
           extraConfig = ''
             proxy_set_header X-Scheme $scheme;
@@ -172,8 +214,9 @@ in
       "${domains.gist}" = {
         forceSSL = true;
         useACMEHost = baseDomain;
+        extraConfig = commonAccess;
         locations."/" = {
-          proxyPass = "${baseURL}:${ports.gist}";
+          proxyPass = "${urls.base}:${ports.gist}";
           extraConfig = proxyHeaders + ''
             client_max_body_size 50M;
           '';
@@ -183,8 +226,9 @@ in
       "${domains.dex}" = {
         forceSSL = true;
         useACMEHost = baseDomain;
+        extraConfig = sensitiveAccess;
         locations."/" = {
-          proxyPass = "${baseURL}:${ports.dex}";
+          proxyPass = "${urls.base}:${ports.dex}";
           proxyWebsockets = true;
         };
       };
@@ -192,8 +236,9 @@ in
       "${domains.photos}" = {
         forceSSL = true;
         useACMEHost = baseDomain;
+        extraConfig = sensitiveAccess;
         locations."/" = {
-          proxyPass = "${baseURL}:${ports.photos}";
+          proxyPass = "${urls.base}:${ports.photos}";
           proxyWebsockets = true;
           extraConfig = ''
             client_max_body_size 50000M;
@@ -207,9 +252,10 @@ in
       "${domains.archive}" = {
         forceSSL = true;
         useACMEHost = baseDomain;
+        extraConfig = commonAccess;
         locations = {
           "/" = {
-            proxyPass = "${baseURL}:${ports.archive}";
+            proxyPass = "${urls.base}:${ports.archive}";
             extraConfig = proxyHeaders;
           };
         };
@@ -220,11 +266,12 @@ in
         useACMEHost = baseDomain;
         extraConfig = ''
           client_max_body_size 31457280;
-        '';
+        ''
+        + commonAccess;
 
         locations = {
           "/" = {
-            proxyPass = "${baseURL}:${ports.design}";
+            proxyPass = "${urls.base}:${ports.design}";
             extraConfig = proxyHeaders + ''
               proxy_redirect off;
               proxy_set_header X-Scheme $scheme;
@@ -232,7 +279,7 @@ in
           };
 
           "/ws/notifications" = {
-            proxyPass = "${baseURL}:${ports.design}/ws/notifications";
+            proxyPass = "${urls.base}:${ports.design}/ws/notifications";
             proxyWebsockets = true;
           };
         };
@@ -246,12 +293,13 @@ in
           index = "index.html";
           tryFiles = "$uri $uri/ /index.html";
         };
-        extraConfig = staticHeaders;
+        extraConfig = staticHeaders + "\n" + commonAccess;
       };
 
       "${domains.omdb}" = {
         forceSSL = true;
         useACMEHost = baseDomain;
+        extraConfig = commonAccess;
         locations = {
           "/" = {
             root = "${pkgs.omdb-lookup}";
@@ -260,7 +308,7 @@ in
             extraConfig = staticHeaders;
           };
           "/api/" = {
-            proxyPass = "${baseURL}:${ports.omdb}/";
+            proxyPass = "${urls.base}:${ports.omdb}/";
             extraConfig = proxyHeaders;
           };
         };
@@ -269,9 +317,10 @@ in
       "${domains.ntfy}" = {
         forceSSL = true;
         useACMEHost = baseDomain;
+        extraConfig = commonAccess;
         locations = {
           "/" = {
-            proxyPass = "${baseURL}:${ports.ntfy}";
+            proxyPass = "${urls.base}:${ports.ntfy}";
             proxyWebsockets = true;
             extraConfig = proxyHeaders + ''
               proxy_connect_timeout 3m;
@@ -286,9 +335,10 @@ in
       "${domains.util}" = {
         forceSSL = true;
         useACMEHost = baseDomain;
+        extraConfig = commonAccess;
         locations = {
           "/" = {
-            proxyPass = "${macURL}:${ports.util}";
+            proxyPass = "${urls.mac}:${ports.util}";
             extraConfig = proxyHeaders;
             # generate hash w/ the following (you'll be prompted for the password after running)
             # $(nix-shell --packages apacheHttpd --run 'htpasswd -B -c OUTPUT_FILENAME admin')
@@ -300,9 +350,10 @@ in
       "${domains.box}" = {
         forceSSL = true;
         useACMEHost = baseDomain;
+        extraConfig = sensitiveAccess;
         locations = {
           "/" = {
-            proxyPass = "${baseURL}:${ports.box}";
+            proxyPass = "${urls.base}:${ports.box}";
             proxyWebsockets = true;
             extraConfig = proxyHeaders;
           };
@@ -312,9 +363,10 @@ in
       "${domains.log}" = {
         forceSSL = true;
         useACMEHost = baseDomain;
+        extraConfig = sensitiveAccess;
         locations = {
           "/" = {
-            proxyPass = "${baseURL}:${ports.log}";
+            proxyPass = "${urls.base}:${ports.log}";
           };
         };
       };
@@ -322,9 +374,10 @@ in
       "${domains.car}" = {
         forceSSL = true;
         useACMEHost = baseDomain;
+        extraConfig = sensitiveAccess;
         locations = {
           "/" = {
-            proxyPass = "${baseURL}:${ports.car}";
+            proxyPass = "${urls.base}:${ports.car}";
             proxyWebsockets = true;
             extraConfig = proxyHeaders + ''
               client_max_body_size 50000M;
@@ -337,9 +390,10 @@ in
       "${domains.money}" = {
         forceSSL = true;
         useACMEHost = baseDomain;
+        extraConfig = sensitiveAccess;
         locations = {
           "/" = {
-            proxyPass = "${baseURL}:${ports.money}";
+            proxyPass = "${urls.base}:${ports.money}";
             extraConfig = proxyHeaders + ''
               # Prevents header duplication between Upstream and Proxy
               proxy_hide_header Cross-Origin-Embedder-Policy;
@@ -357,15 +411,16 @@ in
       # vaultwarden's module creates the vhost
       "${domains.vault}" = {
         useACMEHost = baseDomain;
-        extraConfig = proxyHeaders;
+        extraConfig = proxyHeaders + "\n" + sensitiveAccess;
       };
 
       "${domains.read}" = {
         forceSSL = true;
         useACMEHost = baseDomain;
+        extraConfig = commonAccess;
         locations = {
           "/" = {
-            proxyPass = "${baseURL}:${ports.read}";
+            proxyPass = "${urls.base}:${ports.read}";
             extraConfig = proxyHeaders + ''
               # Readest accepts inbox files up to 40 MB through next, which
               # would otw. be truncated by nginx
@@ -374,17 +429,17 @@ in
           };
 
           "/auth/v1/" = {
-            proxyPass = "${baseURL}:8010";
+            proxyPass = "${urls.base}:8010";
             extraConfig = proxyHeaders;
           };
 
           "/rest/v1/" = {
-            proxyPass = "${baseURL}:8010";
+            proxyPass = "${urls.base}:8010";
             extraConfig = proxyHeaders;
           };
 
           "/readest-files/" = {
-            proxyPass = "${baseURL}:9000";
+            proxyPass = "${urls.base}:9000";
             extraConfig = proxyHeaders + ''
               proxy_http_version 1.1;
               proxy_set_header Connection "";
@@ -396,6 +451,11 @@ in
           };
         };
       };
+
+      # Created by their respective service modules, which don't expose the
+      # full nginx vhost submodule, so add the access rules here.
+      "alc.${baseDomain}".extraConfig = commonAccess;
+      "pdf.${baseDomain}".extraConfig = commonAccess;
     };
   };
 

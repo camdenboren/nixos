@@ -21,28 +21,32 @@ let
   domains = [
     "home.local"
     "www.home.local"
-    "dex.home.local"
-    "box.home.local"
-    "car.home.local"
     "pdf.home.local"
-    "log.home.local"
     "alc.home.local"
-    "sync.home.local"
-    "chat.home.local"
     "draw.home.local"
     "ntfy.home.local"
     "util.home.local"
     "omdb.home.local"
     "read.home.local"
     "gist.home.local"
+    "media.home.local"
+    "design.home.local"
+    "archive.home.local"
+  ]
+  # works in tandem w/ nginx's allow/deny rules to ensure my work device can't
+  # access nor exfiltrate sensitive info
+  ++ lib.optionals isLinux [
+    "dex.home.local"
+    "box.home.local"
+    "car.home.local"
+    "log.home.local"
+    "sync.home.local"
+    "chat.home.local"
     "notes.home.local"
     "image.home.local"
     "money.home.local"
     "vault.home.local"
-    "media.home.local"
     "photos.home.local"
-    "design.home.local"
-    "archive.home.local"
   ];
 in
 lib.recursiveUpdate

@@ -39,7 +39,7 @@ let
       else if nothin then
         "9141ac"
       else if shinjuku then
-        "83a598"
+        "777b83"
       else
         "e62d42";
     accent-bg =
@@ -48,7 +48,7 @@ let
       else if nothin then
         "7d4698"
       else if shinjuku then
-        "458588"
+        "6f8396"
       else
         "be2f47";
 

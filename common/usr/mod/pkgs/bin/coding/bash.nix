@@ -56,7 +56,6 @@ in
       bld = "nix-build -E 'with import <nixpkgs> {}; callPackage ./default.nix {}'";
       c = "cd ~ && clear";
       cdf = "cd $NH_FLAKE";
-      cdh = "cd ~";
       cdr = "cd ~/Documents/Repos";
       cdt = "cd ~/Documents/Tests";
       clean = if (isDarwin || isVM) then "nh clean all" else "nh clean all -k 2";

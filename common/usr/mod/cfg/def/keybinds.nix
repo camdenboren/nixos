@@ -300,15 +300,13 @@ in
           # macOS - most are set in macos.nix
           (
             lib.optionalAttrs isDarwin {
-              # swap cmd <-> ctrl on all devices
+              # swap cmd <-> ctrl on both keyboards–mouse is excluded since
+              # it doesn't behave w/ this due to logitech g-hub weirdness.
               # grep for them via: $(defaults -currentHost read -g | grep keyboard -A 20)
               targets.darwin.currentHostDefaults = {
                 "Apple Global Domain" = {
                   # internal keyboard
                   "com.apple.keyboard.modifiermapping.0-0-0" = modifierMapping;
-
-                  # usb mouse
-                  "com.apple.keyboard.modifiermapping.1133-49970-0" = modifierMapping;
 
                   # usb keyboard
                   "com.apple.keyboard.modifiermapping.9494-4-0" = modifierMapping;

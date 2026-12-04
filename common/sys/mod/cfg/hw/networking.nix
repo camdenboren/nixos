@@ -11,7 +11,6 @@ let
   isLinux = !isDarwin;
   ports = [
     22 # SSH
-    11434 # Ollama
     53317 # Localsend
   ]
   ++ lib.optionals (hostname == "media") [
@@ -23,6 +22,7 @@ let
     "www.home.local"
     "pdf.home.local"
     "alc.home.local"
+    "llm.home.local"
     "draw.home.local"
     "ntfy.home.local"
     "util.home.local"
@@ -47,6 +47,7 @@ let
     "money.home.local"
     "vault.home.local"
     "photos.home.local"
+    "sync-main.home.local"
   ];
 in
 lib.recursiveUpdate
@@ -63,11 +64,24 @@ lib.recursiveUpdate
         allowedTCPPorts = ports;
         allowedUDPPorts = ports;
       }
-      // lib.optionalAttrs (hostname == "media") {
+      // lib.optionalAttrs config.services.tailscale.enable {
         interfaces."${config.services.tailscale.interfaceName}" = {
           allowedTCPPorts = [ 53 ];
           allowedUDPPorts = [ 53 ];
         };
+      }
+      // lib.optionalAttrs (hostname == "main" && !config.networking.nftables.enable) {
+        # only media may reach main's cross-host backends
+        extraCommands = ''
+          iptables -C nixos-fw -p tcp -s 192.168.1.78 --dport 9090 -j nixos-fw-accept 2>/dev/null || iptables -I nixos-fw 1 -p tcp -s 192.168.1.78 --dport 9090 -j nixos-fw-accept
+          iptables -C nixos-fw -p tcp -s 192.168.1.78 --dport 8384 -j nixos-fw-accept 2>/dev/null || iptables -I nixos-fw 1 -p tcp -s 192.168.1.78 --dport 8384 -j nixos-fw-accept
+          iptables -C nixos-fw -p tcp -s 192.168.1.78 --dport 11434 -j nixos-fw-accept 2>/dev/null || iptables -I nixos-fw 1 -p tcp -s 192.168.1.78 --dport 11434 -j nixos-fw-accept
+        '';
+      }
+      // lib.optionalAttrs (hostname == "main" && config.networking.nftables.enable) {
+        extraInputRules = ''
+          ip saddr 192.168.1.78 tcp dport { 8384, 9090, 11434 } accept
+        '';
       };
 
       hosts =

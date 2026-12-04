@@ -9,12 +9,8 @@
 
 let
   jsonFormat = pkgs.formats.json { };
-  network = {
-    protocol = "http";
-    port = toString 11434;
-    mainIP = "192.168.1.88";
-    api_url = "${network.protocol}://${network.mainIP}:${network.port}";
-  };
+  network.api_url = "https://llm.home.local";
+  network.ollama_proxy = "http://127.0.0.1:11435";
   isVM = lib.hasSuffix "vm" hostname;
   isDarwin = lib.hasSuffix "-darwin" system;
   mcp = import ../../../../dot/agents/mcp.nix { inherit pkgs; };
@@ -191,6 +187,21 @@ in
   programs = {
     pi-coding-agent = {
       enable = true;
+      # darwin's node process doesn't trust the self-signed cert in the system
+      # keychain; to avoid this wrapper, we'll need to figure out a way to get
+      # the self-signed cert into darwin's PEM bundle (like we do w/ linux)
+      package = lib.mkIf isDarwin (
+        pkgs.symlinkJoin {
+          name = "pi-coding-agent-with-local-ca";
+          paths = [ pkgs.pi-coding-agent ];
+          nativeBuildInputs = [ pkgs.makeWrapper ];
+          postBuild = ''
+            rm "$out/bin/pi"
+            makeWrapper ${pkgs.pi-coding-agent}/bin/pi "$out/bin/pi" \
+              --set NODE_EXTRA_CA_CERTS ${../../../../../sys/dot/acme/home-local.pem}
+          '';
+        }
+      );
 
       context = ''
         You’re running in a sandboxed environment with no access to external
@@ -228,7 +239,8 @@ in
           ollama = {
             api = "openai-completions";
             apiKey = "ollama";
-            baseUrl = "http://192.168.1.88:11434/v1";
+            baseUrl = "${network.api_url}/v1";
+            headers.Authorization = "!cat /run/secrets/llm-basic";
             models = [
               {
                 id = "qwen3.6:latest";
@@ -260,7 +272,7 @@ in
         mode = "subtle";
         provider = "ollama";
         ollama = {
-          inherit (network) api_url;
+          api_url = network.ollama_proxy;
           model = "qwen2.5-coder:14b-base-2k";
           prompt_format = "infer";
           max_output_tokens = 8;
@@ -269,7 +281,7 @@ in
 
       language_models = {
         ollama = {
-          inherit (network) api_url;
+          api_url = network.ollama_proxy;
           available_models = [
             {
               name = "qwen3.6:latest";

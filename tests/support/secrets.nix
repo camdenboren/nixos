@@ -47,6 +47,18 @@ let
     homebox = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\n";
     penpot = ''
       PENPOT_SECRET_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      POSTGRES_PASSWORD=smoke-test-only-postgres
+      PENPOT_DATABASE_PASSWORD=smoke-test-only-postgres
+    '';
+    dex-password = ''
+      DEX_PASSWORD_HASH=$2y$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW
+    '';
+    chatbot-util = "admin:$2y$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW\n";
+    llm-htpasswd = "llm:$2y$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW\n";
+    llm-basic = "Basic bGxtOnNtb2tlLXRlc3Qtb25seQ==\n";
+    llm-openwebui = ''
+      OLLAMA_BASE_URLS=https://llm.home.local;http://localhost:11434
+      OLLAMA_API_CONFIGS={"0":{"headers":{"Authorization":"Basic bGxtOnNtb2tlLXRlc3Qtb25seQ=="}}}
     '';
     dex = "smoke-test-only-oidc-client-secret\n";
     readest = ''

@@ -56,8 +56,7 @@ pkgs.testers.runNixOSTest {
     # the CUDA device needs the nvidia CDI spec, which this VM lacks; keep in
     # sync with the other options in hosts/main/sys/mod/pkgs/srv/invokeai.nix
     virtualisation.oci-containers.containers."invokeai-invokeai-cuda".extraOptions = mkForce [
-      "--network-alias=invokeai-cuda"
-      "--network=invokeai_default"
+      "--network=host"
     ];
 
     # podman unpacks the ~9.6 GB InvokeAI archive onto the disk while loading

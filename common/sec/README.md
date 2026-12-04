@@ -8,6 +8,14 @@ selected YAML key into memory at `/run/secrets/<service>`. Environment-file
 consumers use an `environment: |` block; other services use a named password
 /token key. The [module](default.nix) sets ownership and service restarts.
 
+Additional keys:
+
+- `dex.yaml`: add `password_env: |` with `DEX_PASSWORD_HASH=$2y$...`
+  for `admin`; keep `client_secret`.
+- `chatbot-util.yaml`: `htpasswd` (`admin:$2y$...`).
+- `llm.yaml`: `htpasswd`, `basic`, and Open WebUI's
+  `OLLAMA_API_CONFIGS`.
+
 ## Setup
 
 ```sh

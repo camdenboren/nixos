@@ -12,14 +12,15 @@ defaults, so keep those defaults aligned with this table when changing inputs.
 | Host under `home.local` | Backend                                             | Configuration                                                                                |
 | ----------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | Base domain             | Homepage `:8082`                                    | [homepage.nix](homepage.nix)                                                                 |
-| `chat`                  | Open WebUI `:8080`                                  | [open-webui.nix](open-webui.nix); Ollama on media and `192.168.1.88:11434`                   |
+| `chat`                  | Open WebUI `:8080`                                  | [open-webui.nix](open-webui.nix); Ollama on media is loopback-only and main only admits media to `:11434` |
 | `media`                 | Jellyfin `:8096`                                    | [jellyfin/default.nix](jellyfin/default.nix)                                                 |
 | `photos`                | Immich `:2283`                                      | [immich.nix](immich.nix)                                                                     |
 | `archive`               | Kiwix `:9095`                                       | [kiwix.nix](kiwix.nix)                                                                       |
 | `notes`, `dex`          | Outline `:3000`, Dex `:5556`                        | [outline.nix](outline.nix); OIDC login                                                       |
+| `llm`                   | main `192.168.1.88:11434`                           | [nginx.nix](nginx.nix); basic auth; main admits media only                                   |
 | `gist`                  | Opengist `:6157`                                    | [opengist/default.nix](opengist/default.nix)                                                 |
 | `omdb`                  | OMDb lookup workerd backend (`:6000`)               | [omdb-lookup.nix](omdb-lookup.nix)                                                           |
-| `design`                | Penpot frontend `:9001`                             | [penpot.nix](penpot.nix)                                                                     |
+| `design`                | Penpot frontend `127.0.0.1:9001`                    | [penpot.nix](penpot.nix); also loopback-only mailcatcher on `:1080`                          |
 | `read`                  | Readest `:3030`, Kong `:8010`, RustFS `:9000`       | [readest.nix](readest.nix); self-hosted Supabase auth/rest, RustFS, and the web client       |
 | `draw`                  | Static `pkgs.drawio`                                | `nginx.nix`; the declared `9040` port is unused                                              |
 | `pdf`                   | BentoPDF-managed Nginx vhost                        | [bentopdf.nix](bentopdf.nix); separate from `nginx.nix`'s domain map                         |
@@ -27,10 +28,15 @@ defaults, so keep those defaults aligned with this table when changing inputs.
 | `box`, `car`, `money`   | Homebox `:7745`, LubeLogger `:5000`, Actual `:4000` | [homebox.nix](homebox.nix), [lubelogger.nix](lubelogger.nix), [actual.nix](actual.nix)       |
 | `vault`                 | Vaultwarden `:8222`                                 | [vaultwarden.nix](vaultwarden.nix); Nginx vhost and PostgreSQL from the module            |
 | `ntfy`                  | ntfy `:2586`                                        | [ntfy-sh.nix](ntfy-sh.nix)                                                                   |
-| `sync`                  | Syncthing `:8384`                                   | [Shared Home Manager service](../../../../../../common/usr/mod/pkgs/srv/utils/syncthing.nix) |
-| `image`                 | `192.168.1.88:9090`                                 | Remote backend on `main`                                                                     |
+| `sync`                  | Syncthing `127.0.0.1:8384`                          | [Shared Home Manager service](../../../../../../common/usr/mod/pkgs/srv/utils/syncthing.nix) |
+| `sync-main`             | main `192.168.1.88:8384`                            | main’s Syncthing GUI; main’s firewall admits media only                                     |
+| `image`                 | `192.168.1.88:9090`                                 | main’s firewall admits media only; InvokeAI uses host networking                              |
 | `log`                   | OpenObserve `:5080`                                 | [openobserve/default.nix](openobserve/default.nix)                                           |
-| `util`                  | `192.168.1.93:8080`                                 | Remote backend on `mac`, with Nginx basic auth                                               |
+| `util`                  | `192.168.1.93:8080`                                 | mac’s socat forwarder admits media only; Nginx basic auth                                    |
+
+Cross-host backends only accept media; media's nginx is the user-facing
+ingress. Linux enforces this with source-address firewall rules; mac uses
+`socat range=`.
 
 `kiwix.nix` also starts a separate `kiwix-mcp` systemd service using streamable HTTP and `KIWIX_BASE_URL=http://localhost:9095`.
 
@@ -79,6 +85,9 @@ logged and skipped.
   secret and currently disables Node TLS verification. Opengist generates its
   session secret in `/var/lib/opengist`, so it needs no entry unless OAuth or
   SMTP is configured.
+- New sops files: `dex.yaml` (`password_env`), `chatbot-util.yaml`
+  (`htpasswd`), and `llm.yaml` (`htpasswd`, `basic`, Open WebUI
+  `OLLAMA_API_CONFIGS`). Penpot DB credentials remain in `penpot.yaml`.
 - Immich stores media at `/mnt/media/Pictures`. Kiwix reads
   `/mnt/media/Archives/library.xml`; add archives with `kiwix-manage library.xml add
 file.zim` from that directory. Penpot persists assets and PostgreSQL data in

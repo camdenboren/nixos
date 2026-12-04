@@ -11,6 +11,7 @@
     ./backup.nix
     ./bentopdf.nix
     ./epg.nix
+    ./fail2ban.nix
     ./homebox.nix
     ./homepage.nix
     ./immich.nix
@@ -26,6 +27,7 @@
     ./opengist
     ./outline.nix
     ./penpot.nix
+    ./postgresql.nix
     ./readest.nix
     ./tailscale.nix
     ./unbound.nix

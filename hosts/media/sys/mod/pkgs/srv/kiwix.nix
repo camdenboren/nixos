@@ -5,6 +5,7 @@
   # $(cd /mnt/media/Archives && kiwix-manage library.xml add file.zim)
   services.kiwix-serve = {
     enable = true;
+    address = "127.0.0.1";
     port = 9095;
     libraryPath = "/mnt/media/Archives/library.xml";
   };
@@ -22,6 +23,9 @@
     serviceConfig = {
       Restart = "always";
       ExecStart = "${pkgs.kiwix-mcp}/bin/kiwix-mcp --transport streamable-http";
+      # confine the listening socket to loopback
+      IPAddressAllow = [ "localhost" ];
+      IPAddressDeny = [ "any" ];
       DynamicUser = true;
       NoNewPrivileges = true;
       PrivateTmp = true;

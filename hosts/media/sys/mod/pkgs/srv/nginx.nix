@@ -26,6 +26,7 @@ let
     box = toString 7745;
     car = toString 5000;
     log = toString 5080;
+    llm = toString 11434;
     chat = toString 8080;
     sync = toString 8384;
     draw = toString 9040;
@@ -50,6 +51,7 @@ let
     box = "box.${baseDomain}";
     car = "car.${baseDomain}";
     log = "log.${baseDomain}";
+    llm = "llm.${baseDomain}";
     gist = "gist.${baseDomain}";
     chat = "chat.${baseDomain}";
     sync = "sync.${baseDomain}";
@@ -66,6 +68,7 @@ let
     photos = "photos.${baseDomain}";
     design = "design.${baseDomain}";
     archive = "archive.${baseDomain}";
+    syncMain = "sync-main.${baseDomain}";
   };
 
   # leveraged via `extraConfig` to restrict access to vHosts based on ip
@@ -105,6 +108,10 @@ in
     # number of sites
     appendHttpConfig = ''
       proxy_headers_hash_bucket_size 128;
+      # brute-force protection for password/token endpoints
+      limit_req_zone $binary_remote_addr zone=login:10m rate=10r/m;
+      limit_req_zone $binary_remote_addr zone=api:10m rate=60r/m;
+      limit_req_status 429;
       # fail closed: any server/location that does not set its own `allow`/`deny`
       # is denied by default
       deny all;
@@ -181,6 +188,31 @@ in
         locations = {
           "/" = {
             proxyPass = "${urls.base}:${ports.sync}";
+            # disable the include so only one Host header is sent; syncthing
+            # rejects duplicate Host headers
+            recommendedProxySettings = false;
+            extraConfig = proxyHeaders + ''
+              # media's loopback GUI requires a localhost Host header
+              proxy_set_header Host localhost;
+              proxy_set_header X-Real-IP $remote_addr;
+              proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+              proxy_set_header X-Forwarded-Proto $scheme;
+              proxy_set_header X-Forwarded-Host $host;
+              proxy_set_header X-Forwarded-Server $hostname;
+              proxy_http_version 1.1;
+              proxy_set_header Connection "";
+            '';
+          };
+        };
+      };
+
+      "${domains.syncMain}" = {
+        forceSSL = true;
+        useACMEHost = baseDomain;
+        extraConfig = sensitiveAccess;
+        locations = {
+          "/" = {
+            proxyPass = "${urls.main}:${ports.sync}";
             extraConfig = proxyHeaders;
           };
         };
@@ -192,6 +224,7 @@ in
         extraConfig = sensitiveAccess;
         locations = {
           "/" = {
+            # main only admits media; InvokeAI runs with host networking
             proxyPass = "${urls.main}:${ports.image}";
             extraConfig = proxyHeaders;
           };
@@ -227,9 +260,19 @@ in
         forceSSL = true;
         useACMEHost = baseDomain;
         extraConfig = sensitiveAccess;
-        locations."/" = {
-          proxyPass = "${urls.base}:${ports.dex}";
-          proxyWebsockets = true;
+        locations = {
+          "/" = {
+            proxyPass = "${urls.base}:${ports.dex}";
+            proxyWebsockets = true;
+          };
+          "/auth" = {
+            proxyPass = "${urls.base}:${ports.dex}";
+            extraConfig = "limit_req zone=login burst=5 nodelay;";
+          };
+          "/token" = {
+            proxyPass = "${urls.base}:${ports.dex}";
+            extraConfig = "limit_req zone=login burst=5 nodelay;";
+          };
         };
       };
 
@@ -339,11 +382,32 @@ in
         locations = {
           "/" = {
             proxyPass = "${urls.mac}:${ports.util}";
-            extraConfig = proxyHeaders;
+            extraConfig = proxyHeaders + ''
+              proxy_read_timeout 5m;
+            '';
             # generate hash w/ the following (you'll be prompted for the password after running)
             # $(nix-shell --packages apacheHttpd --run 'htpasswd -B -c OUTPUT_FILENAME admin')
-            basicAuthFile = pkgs.writeText "util-secret" "admin:$2y$05$74lBSfOkE.5UODcfvLDfiuqtiamXf4LG3/XJbdTU848Qnp.Pgg1gW";
+            basicAuthFile = config.sops.secrets.chatbot-util.path;
           };
+        };
+      };
+
+      "${domains.llm}" = {
+        forceSSL = true;
+        useACMEHost = baseDomain;
+        extraConfig = commonAccess;
+        locations."/" = {
+          proxyPass = "${urls.main}:${ports.llm}";
+          extraConfig = proxyHeaders + ''
+            limit_req zone=api burst=30 nodelay;
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+            proxy_buffering off;
+            proxy_request_buffering off;
+            proxy_read_timeout 600s;
+            proxy_send_timeout 600s;
+          '';
+          basicAuthFile = config.sops.secrets.llm-htpasswd.path;
         };
       };
 
@@ -412,6 +476,16 @@ in
       "${domains.vault}" = {
         useACMEHost = baseDomain;
         extraConfig = proxyHeaders + "\n" + sensitiveAccess;
+        locations = {
+          "/identity/" = {
+            proxyPass = "${urls.base}:${ports.vault}";
+            extraConfig = "limit_req zone=api burst=30 nodelay;";
+          };
+          "/admin" = {
+            proxyPass = "${urls.base}:${ports.vault}";
+            extraConfig = "limit_req zone=login burst=5 nodelay;";
+          };
+        };
       };
 
       "${domains.read}" = {
@@ -430,12 +504,22 @@ in
 
           "/auth/v1/" = {
             proxyPass = "${urls.base}:8010";
-            extraConfig = proxyHeaders;
+            extraConfig = proxyHeaders + ''
+              limit_req zone=api burst=30 nodelay;
+            '';
           };
 
           "/rest/v1/" = {
             proxyPass = "${urls.base}:8010";
             extraConfig = proxyHeaders;
+          };
+
+          # bucket root would allow anonymous listing; expose objects only
+          "= /readest-files" = {
+            return = 403;
+          };
+          "= /readest-files/" = {
+            return = 403;
           };
 
           "/readest-files/" = {

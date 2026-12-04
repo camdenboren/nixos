@@ -37,11 +37,10 @@ in
     image = pkgs.container-images.backend.passthru.imageRef;
     imageFile = pkgs.container-images.backend;
     environment = {
-      "PENPOT_DATABASE_PASSWORD" = "penpot";
       "PENPOT_DATABASE_URI" = "postgresql://penpot-postgres/penpot";
       "PENPOT_DATABASE_USERNAME" = "penpot";
       "PENPOT_FLAGS" =
-        "disable-registration disable-email-verification enable-smtp enable-prepl-server disable-secure-session-cookies";
+        "disable-registration disable-email-verification enable-smtp enable-prepl-server disable-admin-console";
       "PENPOT_HTTP_SERVER_MAX_BODY_SIZE" = "31457280";
       "PENPOT_HTTP_SERVER_MAX_MULTIPART_BODY_SIZE" = "367001600";
       "PENPOT_OBJECTS_STORAGE_BACKEND" = "fs";
@@ -129,15 +128,16 @@ in
     imageFile = pkgs.container-images.frontend;
     environment = {
       "PENPOT_FLAGS" =
-        "disable-registration disable-email-verification enable-smtp enable-prepl-server disable-secure-session-cookies";
+        "disable-registration disable-email-verification enable-smtp enable-prepl-server disable-admin-console";
       "PENPOT_HTTP_SERVER_MAX_BODY_SIZE" = "31457280";
       "PENPOT_HTTP_SERVER_MAX_MULTIPART_BODY_SIZE" = "367001600";
     };
     volumes = [
       "penpot_penpot_assets:/opt/data/assets:rw"
     ];
+    # nginx is the ingress; don't publish on all interfaces
     ports = [
-      "9001:8080/tcp"
+      "127.0.0.1:9001:8080/tcp"
     ];
     dependsOn = [
       "penpot-penpot-backend"
@@ -172,7 +172,7 @@ in
     image = pkgs.container-images.mailcatch.passthru.imageRef;
     imageFile = pkgs.container-images.mailcatch;
     ports = [
-      "1080:1080/tcp"
+      "127.0.0.1:1080:1080/tcp"
     ];
     log-driver = "journald";
     extraOptions = [
@@ -203,9 +203,9 @@ in
     environment = {
       "POSTGRES_DB" = "penpot";
       "POSTGRES_INITDB_ARGS" = "--data-checksums";
-      "POSTGRES_PASSWORD" = "penpot";
       "POSTGRES_USER" = "penpot";
     };
+    environmentFiles = [ secretsFile ];
     volumes = [
       "penpot_penpot_postgres_v15:/var/lib/postgresql/data:rw"
     ];

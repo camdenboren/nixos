@@ -48,6 +48,7 @@ in
     ./ghostty.nix
     ./git.nix
     ./lazygit.nix
+    ./llm-proxy.nix
     ./neovim.nix
     ./zed.nix
   ]

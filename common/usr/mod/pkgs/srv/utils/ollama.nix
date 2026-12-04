@@ -8,7 +8,9 @@
 {
   services.ollama = {
     enable = true;
-    host = "0.0.0.0";
+    # ollama has no auth; main admits media and media's nginx is the
+    # authenticated ingress w/ the firewall being the gate
+    host = if hostname == "main" then "0.0.0.0" else "127.0.0.1";
     package = lib.mkIf (hostname == "media") pkgs.ollama-vulkan;
     acceleration = lib.mkIf (hostname == "main") "cuda";
     environmentVariables = {

@@ -9,5 +9,6 @@
 
   homelab.backup.scripts.homebox = ''
     pg_dump_local homebox
+    tar_gz_dir /var/lib/homebox "$SERVICES_PATH/homebox-files.tar.gz"
   '';
 }

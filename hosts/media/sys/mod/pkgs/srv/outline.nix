@@ -1,4 +1,8 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  ...
+}:
 
 let
   baseDomain = "home.local";
@@ -61,7 +65,7 @@ in
             email = "9UtEfABpSSrV3g.code@mailbox.org";
             # requires $(shell apacheHttpd)
             # bcrypt hash of the password: $(echo password | htpasswd -BinC 10 admin | cut -d: -f2)
-            hash = "$2y$10$MuAnLgehPp6RvRQk/cfmruEQglQURoVNEOt99Sh1VqlVnUKQQdmV6";
+            hashFromEnv = "DEX_PASSWORD_HASH";
             username = "admin";
             # easily generated with `$ uuidgen`
             userID = "6D196B03-8A28-4D6E-B849-9298168CBA34";
@@ -83,6 +87,13 @@ in
     };
   };
 
+  # dex reads sops' hash; postgresql.service creates its BindPath
+  systemd.services.dex = {
+    requires = [ "postgresql.service" ];
+    after = [ "postgresql.service" ];
+    serviceConfig.EnvironmentFile = config.sops.secrets.dex-password.path;
+  };
+
   # allow self-signed cert
   systemd.services.outline.serviceConfig.Environment =
     "NODE_EXTRA_CA_CERTS=${../../../../../../common/sys/dot/acme/home-local.pem}";
@@ -96,5 +107,6 @@ in
       --format json
     chown camdenboren "$SERVICES_PATH/Outline-export.json.zip"
     pg_dump_local outline
+    tar_gz_dir /var/lib/outline "$SERVICES_PATH/outline-files.tar.gz"
   '';
 }

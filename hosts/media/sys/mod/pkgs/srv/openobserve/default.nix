@@ -13,12 +13,9 @@
     environmentFile = config.sops.secrets.openobserve.path;
     settings = {
       ZO_TELEMETRY = false;
-      # allows private ntfy alerts via proxied https address once I update
-      # to v1.0.0+
-      #ZO_SKIP_SSRF_CHECKS = true;
-      # allows private ntfy alerts via `127.0.0.1`
-      # remove this in lieu of `ZO_SKIOP_SSRF_CHECKS` onc you update
-      ZO_SSRF_ALLOW_LOOPBACK = true;
+      # keep SSRF protection; allow only the local ntfy ingress
+      ZO_SSRF_ALLOWED_HOSTS = "ntfy.home.local";
+      ZO_SSRF_ALLOWED_CIDRS = "127.0.0.1/32";
       ZO_COMPACT_DATA_RETENTION_DAYS = 7;
     };
   };

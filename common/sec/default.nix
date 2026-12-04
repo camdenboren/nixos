@@ -19,6 +19,12 @@ let
     };
     vector.restartUnits = [ "vector.service" ];
     nixbuild.key = "ssh_key";
+    llm-basic = {
+      sopsFile = ./llm.yaml;
+      key = "basic";
+      owner = "camdenboren";
+      mode = "0400";
+    };
   };
   secrets =
     {
@@ -43,9 +49,33 @@ let
         omdb-lookup.restartUnits = [ "omdb-lookup.service" ];
         openobserve.restartUnits = [ "openobserve.service" ];
         penpot.restartUnits = [
+          "podman-penpot-penpot-postgres.service"
           "podman-penpot-penpot-backend.service"
           "podman-penpot-penpot-exporter.service"
         ];
+        dex-password = {
+          sopsFile = ./dex.yaml;
+          key = "password_env";
+          restartUnits = [ "dex.service" ];
+        };
+        chatbot-util = {
+          key = "htpasswd";
+          owner = "nginx";
+          mode = "0400";
+          restartUnits = [ "nginx.service" ];
+        };
+        llm-htpasswd = {
+          sopsFile = ./llm.yaml;
+          key = "htpasswd";
+          owner = "nginx";
+          mode = "0400";
+          restartUnits = [ "nginx.service" ];
+        };
+        llm-openwebui = {
+          sopsFile = ./llm.yaml;
+          key = "environment";
+          restartUnits = [ "open-webui.service" ];
+        };
         readest.restartUnits = [
           "podman-supabase-db.service"
           "podman-supabase-auth.service"
@@ -63,7 +93,10 @@ let
         vaultwarden.restartUnits = [ "vaultwarden.service" ];
       };
       # The macOS wrapper sources the file as this user.
-      mac.fetch-rs.owner = "camdenboren";
+      mac = {
+        fetch-rs.owner = "camdenboren";
+        inherit (shared) llm-basic;
+      };
     }
     .${hostname};
 in

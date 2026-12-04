@@ -3,7 +3,7 @@ _:
 {
   services.immich = {
     enable = true;
-    host = "0.0.0.0";
+    host = "127.0.0.1";
     mediaLocation = "/mnt/media/Pictures";
     machine-learning.environment.ORT_DISABLE_TELEMETRY = "1";
   };

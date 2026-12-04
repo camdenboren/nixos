@@ -34,6 +34,7 @@ let
     photos = "https://photos.${baseDomain}/";
     design = "https://design.${baseDomain}/";
     archive = "https://archive.${baseDomain}/";
+    syncMain = "https://sync-main.${baseDomain}/";
   };
   icons = {
     alc-calc = "${pkgs.alc-calc-web}/app-icon.png";
@@ -293,6 +294,13 @@ in
               icon = "syncthing";
               href = URLs.sync;
               siteMonitor = URLs.sync;
+            };
+          }
+          {
+            "Sync (main)" = {
+              icon = "syncthing";
+              href = URLs.syncMain;
+              siteMonitor = URLs.syncMain;
             };
           }
           {

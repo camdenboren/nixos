@@ -243,7 +243,7 @@ in
             headers.Authorization = "!cat /run/secrets/llm-basic";
             models = [
               {
-                id = "qwen3.6:latest";
+                id = "qwen4:latest";
                 reasoning = true;
               }
               {
@@ -264,7 +264,7 @@ in
         threads_sidebar.position = "right";
         default_model = {
           provider = "ollama";
-          model = "qwen3.6:latest";
+          model = "qwen4:latest";
         };
       };
 
@@ -284,7 +284,7 @@ in
           api_url = network.ollama_proxy;
           available_models = [
             {
-              name = "qwen3.6:latest";
+              name = "qwen4:latest";
               max_tokens = 131072;
               supports_tools = true;
               keep_alive = "30m";

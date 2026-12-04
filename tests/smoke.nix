@@ -391,7 +391,10 @@ else
         user = mkForce user;
         flakePath = mkForce "/Users/${user}/etc/nixos";
       };
-      sops.secrets.fetch-rs.owner = mkForce user;
+      sops.secrets = {
+        fetch-rs.owner = mkForce user;
+        llm-basic.owner = mkForce user;
+      };
 
       # disable tailscale, whose onboarding window obscures screenshots
       nix.enable = lib.mkIf activate (mkForce false);

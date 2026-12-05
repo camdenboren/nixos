@@ -6,15 +6,15 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "pi-lsp";
-  version = "0.49.12";
+  version = "0.49.14";
   src = fetchFromGitHub {
     owner = "narumiruna";
     repo = "pi-extensions";
     tag = "@narumitw/pi-lsp@${finalAttrs.version}";
-    hash = "sha256-W+XXL1c8BbH0xuZCiZrv4G4TYlz9SBAbFaxvq/siySE=";
+    hash = "sha256-AJoGsagkZ0D+YL512QHwJARzhTh7/li/VoXtk3i9h7A=";
   };
 
-  npmDepsHash = "sha256-xikjdJxkHUN74weNADG9FSdZS8uBuJRYXGpd9qpmn0E=";
+  npmDepsHash = "sha256-KTeeNae8I0TKIBxKm9Nx6fSjm21k6NQCq02k7dRQ16Q=";
   npmWorkspace = "@narumitw/pi-lsp";
   npmInstallFlags = [ "--workspace=${finalAttrs.npmWorkspace}" ];
 

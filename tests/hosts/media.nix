@@ -109,7 +109,7 @@ pkgs.testers.runNixOSTest {
     virtualisation = {
       # podman unpacks the loaded Penpot archives (~3.4 GB), the Readest
       # Supabase/RustFS/client images, and Jellyfin's data onto the disk.
-      diskSize = mkForce (20 * 1024);
+      diskSize = mkForce (24 * 1024);
 
       # penpot unpacks while postgres/immich/open-webui initialize; 12 GB would
       # leave the 27 GB CI builder too little slack

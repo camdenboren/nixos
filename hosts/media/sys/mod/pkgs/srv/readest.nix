@@ -295,7 +295,7 @@ in
     imageFile = imageFile "kong";
     environment = {
       "KONG_DATABASE" = "off";
-      "KONG_DECLARATIVE_CONFIG" = "/home/kong/kong.yml";
+      "KONG_DECLARATIVE_CONFIG" = "/usr/local/kong/kong.yml";
       "KONG_DNS_ORDER" = "LAST,A,CNAME";
       "KONG_PLUGINS" = "request-transformer,cors,key-auth,acl,basic-auth";
     };
@@ -309,8 +309,11 @@ in
     entrypoint = "/bin/bash";
     cmd = [
       "-c"
+      # kong 3.x images run as USER kong, whose home directory is not
+      # writable, so render the expanded config into the prefix dir, which the
+      # image chowns to that user, instead of ~.
       ''
-        eval "echo \"$(cat ~/temp.yml)\"" > ~/kong.yml && /docker-entrypoint.sh kong docker-start
+        eval "echo \"$(cat /home/kong/temp.yml)\"" > /usr/local/kong/kong.yml && /docker-entrypoint.sh kong docker-start
       ''
     ];
     log-driver = "journald";

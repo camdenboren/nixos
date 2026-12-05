@@ -1,5 +1,5 @@
 {
-  pkgs,
+  pkgs-unstable,
   hostname,
   ...
 }:
@@ -12,11 +12,11 @@
     host = if hostname == "main" then "0.0.0.0" else "127.0.0.1";
     package =
       if hostname == "media" then
-        pkgs.ollama-vulkan
+        pkgs-unstable.ollama-vulkan
       else
-        pkgs.ollama-cuda.overrideAttrs (old: {
+        pkgs-unstable.ollama-cuda.overrideAttrs (old: {
           version = "0.40.21";
-          src = pkgs.fetchFromGitHub {
+          src = pkgs-unstable.fetchFromGitHub {
             owner = "ollama";
             repo = "ollama";
             tag = "v0.40.21";
@@ -26,7 +26,7 @@
           # 0.40.21 wants b12973, not b12177.
           passthru = (old.passthru or { }) // {
             llamaCppVersion = "b12973";
-            llamaCppSrc = pkgs.fetchFromGitHub {
+            llamaCppSrc = pkgs-unstable.fetchFromGitHub {
               owner = "ggml-org";
               repo = "llama.cpp";
               tag = "b12973";
@@ -34,7 +34,7 @@
             };
           };
           # fixes cuda per https://github.com/NixOS/nixpkgs/pull/594247
-          buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.cudaPackages.cuda_nvml_dev ];
+          buildInputs = (old.buildInputs or [ ]) ++ [ pkgs-unstable.cudaPackages.cuda_nvml_dev ];
         });
     environmentVariables = {
       OLLAMA_MAX_LOADED_MODELS = "3";

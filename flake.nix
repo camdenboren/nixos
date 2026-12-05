@@ -1,17 +1,17 @@
 {
   inputs = {
     nixpkgs = {
-      url = "github:nixos/nixpkgs/nixos-unstable";
+      url = "github:nixos/nixpkgs/nixos-26.11";
     };
-    nixpkgs-stable = {
-      url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-unstable = {
+      url = "github:nixos/nixpkgs/nixos-unstable";
     };
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix = {
@@ -56,7 +56,7 @@
     {
       self,
       nixpkgs,
-      nixpkgs-stable,
+      nixpkgs-unstable,
       nix-darwin,
       ...
     }@inputs:
@@ -79,7 +79,7 @@
           inputs
           self
           nixpkgs
-          nixpkgs-stable
+          nixpkgs-unstable
           ;
       };
       mainvmCfg = import ./hosts/mainvm {
@@ -87,7 +87,7 @@
           inputs
           self
           nixpkgs
-          nixpkgs-stable
+          nixpkgs-unstable
           ;
       };
       macvmCfg = import ./hosts/macvm {
@@ -95,7 +95,7 @@
           inputs
           self
           nixpkgs
-          nixpkgs-stable
+          nixpkgs-unstable
           ;
       };
       mediaCfg = import ./hosts/media {
@@ -103,7 +103,7 @@
           inputs
           self
           nixpkgs
-          nixpkgs-stable
+          nixpkgs-unstable
           ;
       };
       macCfg = import ./hosts/mac {
@@ -111,7 +111,7 @@
           inputs
           self
           nixpkgs
-          nixpkgs-stable
+          nixpkgs-unstable
           nix-darwin
           ;
       };

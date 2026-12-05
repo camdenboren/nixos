@@ -1,6 +1,6 @@
 {
   pkgs,
-  pkgs-stable,
+  pkgs-unstable,
   lib,
   ...
 }:
@@ -275,13 +275,13 @@ in
 
         persistent-apps = [
           "${pkgs.librewolf}/Applications/LibreWolf.app"
-          "${pkgs.zed-editor}/Applications/Zed.app"
+          "${pkgs-unstable.zed-editor}/Applications/Zed.app"
           "${pkgs.ghostty-bin}/Applications/Ghostty.app"
           "${pkgs.bitwarden-desktop}/Applications/Bitwarden.app"
           "${pkgs.freetube}/Applications/FreeTube.app"
           "/Applications/ClickUp.app"
           "/Applications/zoom.us.app"
-          "${pkgs-stable.utm}/Applications/UTM.app"
+          "${pkgs.utm}/Applications/UTM.app"
         ];
       };
 

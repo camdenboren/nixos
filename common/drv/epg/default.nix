@@ -8,12 +8,12 @@
 
 buildNpmPackage {
   pname = "epg";
-  version = "0-unstable-2026-11-21";
+  version = "0-unstable-2026-12-04";
   src = fetchFromGitHub {
     owner = "iptv-org";
     repo = "epg";
-    rev = "1c3f51bb5958e24acf0dcb235d69d5635002a2d4";
-    hash = "sha256-SDojiHJiIRr8Tm8feJu/5f0cyfDyfTYApHOYWpi3heE=";
+    rev = "bcca32c7853b13032f61727548d6acb1f5df5bf4";
+    hash = "sha256-59mDHU9WzDM370E3hPDYG+c1kKp1IEVnjCXml6pSmv4=";
   };
 
   npmDepsHash = "sha256-lrSP6oybhoVtGmZkcMJ+xBO9pF/VGRH7cMgnwZG+eyM=";

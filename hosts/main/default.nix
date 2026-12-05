@@ -1,7 +1,7 @@
 {
   inputs,
   self,
-  nixpkgs-stable,
+  nixpkgs-unstable,
   ...
 }:
 
@@ -9,7 +9,10 @@ let
   hostname = "main";
   system = "x86_64-linux";
   rice = "shinjuku";
-  pkgs-stable = nixpkgs-stable.legacyPackages.${system};
+  pkgs-unstable = import nixpkgs-unstable {
+    inherit system;
+    config.allowUnfree = true;
+  };
 in
 {
   specialArgs = {
@@ -18,7 +21,7 @@ in
       self
       hostname
       system
-      pkgs-stable
+      pkgs-unstable
       ;
   };
   modules = [
@@ -33,7 +36,7 @@ in
             self
             hostname
             system
-            pkgs-stable
+            pkgs-unstable
             rice
             ;
         };

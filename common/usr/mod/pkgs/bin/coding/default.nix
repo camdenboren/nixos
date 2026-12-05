@@ -1,6 +1,5 @@
 {
   pkgs,
-  pkgs-stable,
   lib,
   system,
   hostname,
@@ -35,12 +34,9 @@ in
       #utm
       wireshark
     ]
-    ++ lib.optionals isDarwin (
-      with pkgs-stable;
-      [
-        utm
-      ]
-    );
+    ++ lib.optionals isDarwin [
+      utm
+    ];
 
   imports = [
     ./agents.nix

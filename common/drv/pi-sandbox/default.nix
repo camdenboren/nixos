@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pi-sandbox";
-  version = "0.8.2";
+  version = "0.9.0";
 
   src = fetchFromGitHub {
     owner = "carderne";
     repo = "pi-sandbox";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-i6FNbMYx9gK/I/yvblFNpaDlD29g6D6iHBAplm7261k=";
+    hash = "sha256-J9P3fDq0EcP4uiu0cVrXoOyaQJ4JRteDZFJMyuSzH7I=";
   };
 
   pnpmDeps =
@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
       {
         inherit (finalAttrs) pname version src;
         fetcherVersion = 4;
-        hash = "sha256-LaCm0vrCupjRnYXBdGyct3XwMJd3brgcWLH0Q9iBNPg=";
+        hash = "sha256-BPlWWNqVEWLjGDgce84NJsLQQ4pME33zJiXyhf1bU98=";
       };
 
   nativeBuildInputs = [

@@ -1,9 +1,9 @@
 {
   "manager": {
-    "hash": "sha256-tWkWzayzCfRgmNCIksVUmea7s8dB3yL981cIB4De0P8=",
-    "setupName": "MPluginManager_03_03_setup.exe",
-    "time": "2026-11-03 15:47:47",
-    "version": "03.03"
+    "hash": "sha256-1F6lyAyLXfCmoI06LigWrlaGuMQcdh+k3eC4gaH8irQ=",
+    "setupName": "MPluginManager_03_04_setup.exe",
+    "time": "2026-11-27 15:11:21",
+    "version": "03.04"
   },
   "packages": {
     "BINEffects_binkernel": {

@@ -20,13 +20,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "actual-cli";
-  version = "26.11.0";
+  version = "26.12.0";
   src = fetchFromGitHub {
     name = "actualbudget-actual-source";
     owner = "actualbudget";
     repo = "actual";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AjboUgo74ivnQL8BN72Iko9x+9FsggEXmzWar+Qy/vk=";
+    hash = "sha256-XOeHC5bw/Whwr8+l+GvbmjG++vnw0bsju1fmoGVhBUg=";
   };
 
   nativeBuildInputs = [
@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
   missingHashes = ./missing-hashes.json;
   offlineCache = yarn-berry.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
-    hash = "sha256-fPL9qx4Y0nW7JhlhyA8P+3qNOE4cVWRgziA0Cs8fIEA=";
+    hash = "sha256-97qsKL3YIPN5x1+ncNAjPjk46MbK6OC6SS6wF3k804M=";
   };
 
   installPhase = ''

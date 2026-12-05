@@ -12,15 +12,15 @@ let
   sources = {
     x86_64-linux = {
       target = "x86_64-unknown-linux-gnu";
-      hash = "sha256-yQFUV2y/3uv5T1u4NVJf3M0Xa3BnJJFDIM1hh+wYiOI=";
+      hash = "sha256-HYSi4BVYJdzj7LgLk5kUKsEbSStZ+pxy/QHPIftsNtg=";
     };
     aarch64-linux = {
       target = "aarch64-unknown-linux-gnu";
-      hash = "sha256-twTg+yv8wcRAq1kdA7Zrnw5ZaLDY3Am9YAK8h0yTMuY=";
+      hash = "sha256-vQMU7Mukr9yR5xylcvaMgPfF08+e8D5dTL3g+rAHnG8=";
     };
     aarch64-darwin = {
       target = "aarch64-apple-darwin";
-      hash = "sha256-Xxaxfc9Gq7Vm7DOg9HM7RZwPvCKfzQ9YqeataY831Y4=";
+      hash = "sha256-LrWDS4Wb2+7zkSL1OiYAB+xg9ESSfe3f0N1/ZFHUzhU=";
     };
   };
   source =
@@ -29,7 +29,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "xerj-bin";
-  version = "1.0.0-rc.104";
+  version = "1.0.0-rc.105";
 
   src = fetchurl {
     url = "https://github.com/xerj-org/xerj/releases/download/v${finalAttrs.version}/xerj-${finalAttrs.version}-${source.target}.tar.gz";

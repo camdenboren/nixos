@@ -1,5 +1,6 @@
 {
   pkgs,
+  pkgs-unstable,
   lib,
   config,
   system,
@@ -190,18 +191,20 @@ in
       # darwin's node process doesn't trust the self-signed cert in the system
       # keychain; to avoid this wrapper, we'll need to figure out a way to get
       # the self-signed cert into darwin's PEM bundle (like we do w/ linux)
-      package = lib.mkIf isDarwin (
-        pkgs.symlinkJoin {
-          name = "pi-coding-agent-with-local-ca";
-          paths = [ pkgs.pi-coding-agent ];
-          nativeBuildInputs = [ pkgs.makeWrapper ];
-          postBuild = ''
-            rm "$out/bin/pi"
-            makeWrapper ${pkgs.pi-coding-agent}/bin/pi "$out/bin/pi" \
-              --set NODE_EXTRA_CA_CERTS ${../../../../../sys/dot/acme/home-local.pem}
-          '';
-        }
-      );
+      package =
+        if isDarwin then
+          pkgs.symlinkJoin {
+            name = "pi-coding-agent-with-local-ca";
+            paths = [ pkgs-unstable.pi-coding-agent ];
+            nativeBuildInputs = [ pkgs.makeWrapper ];
+            postBuild = ''
+              rm "$out/bin/pi"
+              makeWrapper ${pkgs-unstable.pi-coding-agent}/bin/pi "$out/bin/pi" \
+                --set NODE_EXTRA_CA_CERTS ${../../../../../sys/dot/acme/home-local.pem}
+            '';
+          }
+        else
+          pkgs-unstable.pi-coding-agent;
 
       context = ''
         You’re running in a sandboxed environment with no access to external

@@ -1,23 +1,23 @@
 {
   "backend": {
-    "hash": "sha256-vJE1WtKfFDXzeS600WJyxQa/E6RLgne6ST8xQaSC3cA=",
-    "imageDigest": "sha256:31ebb4dabd104c2ed3ae736dcf5a6043a0660ddaac7bcd8501c28036fb4b578c",
+    "hash": "sha256-SXjd1AYDOQUWw2UWoezgMe9My5U8BPCa5oEd9hlwp8M=",
+    "imageDigest": "sha256:6bb018a295812ed1a7f0b996079187a72c314feeab1aa7ea65b5b0dc35aad341",
     "imageName": "penpotapp/backend",
-    "tag": "2.19.3",
+    "tag": "2.19.5",
     "track": "semver"
   },
   "exporter": {
-    "hash": "sha256-YuqimhLselelgfXHCLzci9BB+BfIyBCk0hpYNurDUCk=",
-    "imageDigest": "sha256:1705d70e79f3530b3cee65d0cdbee3c5f44f26d62f5ad43bac7945dce4c7b653",
+    "hash": "sha256-RkOcHHkfrtKSSC9KDlkqbYDCFSSqBzCrO72AEOvU08Q=",
+    "imageDigest": "sha256:30eb19b6d86daa9f36fbfcbf3284835ae9da9cbe03ca2eab472bd1b8a6054e95",
     "imageName": "penpotapp/exporter",
-    "tag": "2.19.3",
+    "tag": "2.19.5",
     "track": "semver"
   },
   "frontend": {
-    "hash": "sha256-fPwgBMzFFXfWo3dRtOTDZP0D9RgxlYAWfLIkj2NuzCc=",
-    "imageDigest": "sha256:d22ce9f6f4859adbc726f45965da0d4b083817b0c13ca4a49aa3e927901cccb9",
+    "hash": "sha256-wlZZXEB02HACOftA7ut7SCio6R61McQoKxBVsprhApg=",
+    "imageDigest": "sha256:5b7ad570f137162b0c4cae300e42a376c15e05cb6ec89404f67e43a0996d0107",
     "imageName": "penpotapp/frontend",
-    "tag": "2.19.3",
+    "tag": "2.19.5",
     "track": "semver"
   },
   "invokeai": {
@@ -29,10 +29,10 @@
     "trackSuffix": "-cuda"
   },
   "kong": {
-    "hash": "sha256-HfNUlY882wyVMpICl6NfWzJ59jiE12J0P4u82YyAdCw=",
-    "imageDigest": "sha256:1b53405d8680a09d6f44494b7990bf7da2ea43f84a258c59717d4539abf09f6d",
+    "hash": "sha256-bPQaCX1mp70od+bKmPic6BfYxiatu58YAankj4mjk38=",
+    "imageDigest": "sha256:68befe568d7fa6b97106cce18c619659529a065c6ae9d7717b77e906bf216e9e",
     "imageName": "kong",
-    "tag": "2.8.1",
+    "tag": "3.9.5",
     "track": "semver"
   },
   "mailcatch": {
@@ -44,53 +44,53 @@
     "trackPrefix": "v"
   },
   "postgres": {
-    "hash": "sha256-ZS/XaT7Kd8TNnXAtfZ1JSum/YbQYGRah+2mvbLDg+ic=",
-    "imageDigest": "sha256:10f9e886f772e9d6484350b043bcf990ead67ae5d9988ddce265d72a299055d5",
+    "hash": "sha256-npmDda3NEwjxQY7NoepiGLnHnIGIoNGgc0OfgQu4/jw=",
+    "imageDigest": "sha256:868b5ee219026c0f34c99d696d4494ccb3705cf1a18bed1e0b9de64d9c011ccd",
     "imageName": "postgres",
     "tag": "15"
   },
   "postgrest": {
-    "hash": "sha256-I+fMtKeQnCxx8a6qHbIUj45JUSSq5Kr3Zok53UcG1YU=",
-    "imageDigest": "sha256:7c5840727ad683b0fdbfb9810930665b34f8b44884a4dc740aa8844748a2b85e",
+    "hash": "sha256-5YTO88UfdozKxciKh7RK0Rm13AP3B5g+98DGAZZOTi4=",
+    "imageDigest": "sha256:0afce71736e4864fddcfe3c77b8cea5861e62252dba3639dc449ebfea6c643b4",
     "imageName": "postgrest/postgrest",
-    "tag": "v14.3",
+    "tag": "v16.7",
     "track": "semver",
     "trackPrefix": "v",
     "trackSegments": 2
   },
   "readest": {
-    "hash": "sha256-lViBspTKv63NdSOCdlj4K7xmZ8dcA7uGaQ3mOCVyE08=",
-    "imageDigest": "sha256:06c48583843b8a84e0fe489fe6ac875b4884094640001cafc1e77c84de48d404",
+    "hash": "sha256-lCqSm3DqDtfCsdRLaBZUKPmtjQYRfHkmpAhxiS2Z+XA=",
+    "imageDigest": "sha256:21584233aefe2055617c04b1139640d0ed99235f1b592951470879f2d56f8cb7",
     "imageName": "ghcr.io/readest/readest",
-    "tag": "0.12.20",
+    "tag": "0.12.26",
     "track": "semver"
   },
   "rustfs": {
-    "hash": "sha256-B1+aAfhpG+tBdO/VgZ9WU1L6sKHbHUfzCsbiBCt3qrM=",
-    "imageDigest": "sha256:ee717072290bec9b11abfc0365f8310b00df1cd9b3639943edae47bdef05044a",
+    "hash": "sha256-uZoNIaq7SE0rVm5Pdu88unU0p5a7PT1eel9DU7ZiPbw=",
+    "imageDigest": "sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c",
     "imageName": "rustfs/rustfs",
-    "tag": "1.0.6",
+    "tag": "1.0.7",
     "track": "semver"
   },
   "supabase-gotrue": {
-    "hash": "sha256-zD12f2x0+hmlUdjfXvO46TwC8Xwf5hJwWBd9ytmdwEQ=",
-    "imageDigest": "sha256:de22ff0811f3e4f7e6d3ba226f75ed8d82310df577bbd61e16fbfd7a50a8c9ce",
+    "hash": "sha256-poRzKzJG/wM0fBXwe3TmnHxEuppr+KT3SQX+w+EbK80=",
+    "imageDigest": "sha256:85c8323c05854ba911a8b2968c513e7e1b4cf7ebf75a30124ae923e7127cf01f",
     "imageName": "supabase/gotrue",
-    "tag": "v2.185.0",
+    "tag": "v2.199.0",
     "track": "semver",
     "trackPrefix": "v"
   },
   "supabase-postgres": {
-    "hash": "sha256-gqs8v9LWwbrEhU/s9/lRLHW4m5yXBCcgRElHAqEhJ6M=",
-    "imageDigest": "sha256:af083ef64d0408c8f098ee6f5c364a59b26f36fbc0f3a334a62c5c1d57362e9b",
+    "hash": "sha256-Thzg2epmzB303/9L2jbr1MSBzoM2lusy0cidnhxk5BM=",
+    "imageDigest": "sha256:cb0222fca06b507ddc36f1a40bb80696a24bd5aa674adf69c94b91ac2e755b8b",
     "imageName": "supabase/postgres",
-    "tag": "15.8.1.085",
+    "tag": "15.20.0.006",
     "track": "semver",
     "trackPrefix": "15."
   },
   "valkey": {
-    "hash": "sha256-+ipLBzaxlpm6tpEaTuxRaNLsNTCinUMwGA2GsfOhYQc=",
-    "imageDigest": "sha256:5032c4dd7abe08d6fd9382054608183e2bf1f7e3895ef619b8784698454325f7",
+    "hash": "sha256-UvhI6xcKzu2mmba5nHvsTBOl6P3bl6XU+jLc87PryYQ=",
+    "imageDigest": "sha256:834e588e42f3fbed0a43899ce655e5426b5315752170c8f9d80056ec6b3f0c5f",
     "imageName": "valkey/valkey",
     "tag": "8.1"
   }

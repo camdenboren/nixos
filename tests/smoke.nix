@@ -17,6 +17,11 @@
   checkExtraUserServices ? false,
   checkOllama ? false,
   extraChecks ? null,
+
+  # the driver waits 15 min for `multi-user.target` by default; slow CI
+  # builders can take much longer on their first boot (container image
+  # unpacking, database migrations), so heavy hosts override this
+  bootTimeoutMinutes ? 15,
 }:
 
 let
@@ -169,7 +174,16 @@ if isLinux then
         import datetime
         import shlex
 
-        machine.wait_for_unit("multi-user.target")
+        try:
+            machine.wait_for_unit(
+                "multi-user.target",
+                timeout=datetime.timedelta(minutes=${toString bootTimeoutMinutes}),
+            )
+        except Exception:
+            # surface whatever the boot is still stuck on
+            print(machine.execute("systemctl --no-pager list-jobs --full")[1])
+            print(machine.execute("systemctl --no-pager --failed --full")[1])
+            raise
         machine.wait_for_unit("home-manager-camdenboren.service")
 
         user = "camdenboren"

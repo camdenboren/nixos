@@ -40,6 +40,11 @@ shape in `appChecks` (e.g. `reaper` in `tests/hosts/main.nix`).
 so a start job dropped by a slow boot is retried instead of reported as
 inactive. `main`'s Home Manager activation also gets a longer timeout, since
 its first-run `install-plugins` outlives sd-switch's two-minute default on CI.
+`media` raises the initial `multi-user.target` wait (and the test's global
+timeout), because its first boot unpacks several GB of container images and
+initializes each database. For the same reason, its test extends the start
+timeouts PostgreSQL and Jellyfin use for first-boot database initialization;
+otherwise CI kills them partway through and their dependents fail.
 
 The test workflow runs a CI matrix job for each host, using x86 Linux runners
 for `main`, `mainvm`, and `media`, and an ARM Linux runner for `macvm`.

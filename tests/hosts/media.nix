@@ -12,9 +12,16 @@ let
 in
 pkgs.testers.runNixOSTest {
   name = "media";
+
+  # the first boot unpacks several GB of container images and initializes each
+  # database; on CI's shared builders that routinely outlives the defaults,
+  # so leave room for the raised boot wait below plus the checks that follow
+  globalTimeout = 90 * 60;
+
   imports = [
     (import ../smoke.nix {
       inherit pkgs nixosConfiguration;
+      bootTimeoutMinutes = 30;
       checkExtraApps = true;
       checkExtraClis = true;
       checkExtraServices = true;
@@ -87,6 +94,14 @@ pkgs.testers.runNixOSTest {
   ];
 
   nodes.machine = {
+    # postgresql's initdb and jellyfin's first-run migrations are disk-bound
+    # and outlive the upstream start limits on CI (2 min and 15 s), so systemd
+    # kills them midway and restarts, failing everything that depends on them
+    systemd.services = {
+      postgresql.serviceConfig.TimeoutStartSec = "10min";
+      jellyfin.serviceConfig.TimeoutStartSec = "5min";
+    };
+
     systemd.tmpfiles.rules = [
       "C /var/lib/kiwix/library.xml 0444 root root - ${library}"
     ];

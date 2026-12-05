@@ -1,7 +1,7 @@
 {
   inputs,
   self,
-  nixpkgs-stable,
+  nixpkgs-unstable,
   ...
 }:
 
@@ -9,7 +9,10 @@ let
   hostname = "media";
   system = "x86_64-linux";
   rice = "coral";
-  pkgs-stable = nixpkgs-stable.legacyPackages.${system};
+  pkgs-unstable = import nixpkgs-unstable {
+    inherit system;
+    config.allowUnfree = true;
+  };
 in
 {
   specialArgs = {
@@ -19,7 +22,7 @@ in
       hostname
       system
       rice
-      pkgs-stable
+      pkgs-unstable
       ;
   };
   modules = [
@@ -36,7 +39,7 @@ in
             hostname
             system
             rice
-            pkgs-stable
+            pkgs-unstable
             ;
         };
         backupFileExtension = "backup";

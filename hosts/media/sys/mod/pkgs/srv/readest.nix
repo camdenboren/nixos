@@ -417,6 +417,23 @@ in
       podman exec supabase-db psql -U supabase_admin -d postgres \
         -v ON_ERROR_STOP=1 -f /readest-sql/jwt.sql
 
+      # The Supabase image creates auth.users with a confirmed_at column and
+      # only renames it to email_confirmed_at when GoTrue starts its own
+      # migrations -- but GoTrue is gated on this service, so readest's
+      # migrations (e.g. 034_gift_cards.sql, whose SQL function bodies are
+      # parsed at CREATE time) would never see the renamed column. Apply the
+      # same rename here; GoTrue's migration is idempotent and converges on
+      # the same final schema.
+      confirmed_at="$(podman exec supabase-db psql -U supabase_admin -d postgres -tAc \
+        "SELECT count(*) FROM information_schema.columns WHERE table_schema = 'auth' AND table_name = 'users' AND column_name = 'confirmed_at'")"
+      email_confirmed_at="$(podman exec supabase-db psql -U supabase_admin -d postgres -tAc \
+        "SELECT count(*) FROM information_schema.columns WHERE table_schema = 'auth' AND table_name = 'users' AND column_name = 'email_confirmed_at'")"
+      if [ "$confirmed_at" = "1" ] && [ "$email_confirmed_at" = "0" ]; then
+        podman exec supabase-db psql -U supabase_admin -d postgres \
+          -v ON_ERROR_STOP=1 \
+          -c "ALTER TABLE auth.users RENAME COLUMN confirmed_at TO email_confirmed_at"
+      fi
+
       podman exec supabase-db psql -U supabase_admin -d postgres \
         -v ON_ERROR_STOP=1 -c "
           CREATE SCHEMA IF NOT EXISTS readest_meta;

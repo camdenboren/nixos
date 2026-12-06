@@ -9,7 +9,10 @@
 # the version, and limit it to one variant of a multi-variant image.
 # "trackSegments" (default 3, or 4 for four-part tags) controls the number of
 # numeric components; combine it with a prefix such as "15." to stay inside a
-# Postgres major version. Other entries keep their tag.
+# Postgres major version, or a major.minor prefix such as "2.8." with
+# trackSegments 1 to track patch releases only (major/minor bumps stay put
+# until bumped by hand). Entries without "track" are pinned: their tag never
+# moves in the routine flow. Other entries keep their tag.
 #
 # Usage: update.sh [key]. nix-update sets UPDATE_NIX_ATTR_PATH (for example
 # container-images.invokeai); that key is used when no argument is given.

@@ -42,7 +42,8 @@ in
     #   cdf - cd into $NH_FLAKE
     #   repl - enter nix repl with nixpkgs
     #   fmt - format all nix files in $NH_FLAKE
-    #   check - run statix + deadnix checks and evaluate $NH_FLAKE for all hosts
+    #   lint - run statix + deadnix checks on $NH_FLAKE
+    #   check - build the current host's test (or given hosts) and trash result
     #   clean - remove unused nix store roots
     #   lgf - open lazygit in $NH_FLAKE
     #   update - update $NH_FLAKE's inputs
@@ -159,6 +160,20 @@ in
         updatePkg () {
           ${pkgs.nix-update}/bin/nix-update \
             ${cfgKey}Configurations.${hostname}.pkgs."$@" --flake
+        }
+
+        check () {
+          cd $NH_FLAKE || return 1
+          local sys hosts host
+          sys=$(nix eval --raw --impure --expr 'builtins.currentSystem') || return 1
+          hosts=("$@")
+          (( ''${#hosts[@]} )) || hosts=(${hostname})
+          for host in "''${hosts[@]}"; do
+            nix build ".#checks.$sys.$host" || return 1
+          done
+          if [[ -e result || -L result ]]; then
+            ${if isDarwin then "trash" else "gio trash"} result
+          fi
         }
       '';
   };

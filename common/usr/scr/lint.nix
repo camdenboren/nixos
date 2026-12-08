@@ -1,10 +1,10 @@
 { pkgs }:
 
-pkgs.writeShellScriptBin "check" ''
+pkgs.writeShellScriptBin "lint" ''
   set -euo pipefail
   shopt -s globstar
   failed() {
-    echo -e "\n\033[1;31mSome checks failed.\033[0m"
+    echo -e "\n\033[1;31mSome lints failed.\033[0m"
     popd &> /dev/null
     exit 1
   }
@@ -27,9 +27,6 @@ pkgs.writeShellScriptBin "check" ''
     reference \
     **/hardware-configuration.nix
 
-  echo -e "\033[1;33mnix flake...\033[0m"
-  nix flake check
-
-  echo -e "\n\033[1;32mAll checks succeeded.\033[0m"
+  echo -e "\n\033[1;32mAll lints succeeded.\033[0m"
   popd &> /dev/null
 ''

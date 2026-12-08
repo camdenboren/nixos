@@ -129,7 +129,8 @@ jobs:
       - name: Install deps via nixpkgs and run vulnxscan + report
         run: |
           target="$SCAN_TARGET"
-          nix shell nixpkgs#sbomnix nixpkgs#rustc nixpkgs#stdenv.cc --command sh -c \
+          nix shell nixpkgs/nixos-26.11#sbomnix nixpkgs/nixos-26.11#rustc \
+            nixpkgs/nixos-26.11#stdenv.cc --command sh -c \
             "vulnxscan '$target' && \
             rustc --edition 2021 -O -C linker=cc common/usr/scr/vulnxscan.rs -o /tmp/vulnxscan-report && \
             /tmp/vulnxscan-report >> summary.md"

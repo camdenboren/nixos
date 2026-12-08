@@ -13,9 +13,9 @@ let
   webAppProfileURI = "/home/camdenboren/.librewolf/webapp";
   jsonFormat = pkgs.formats.json { };
   isLinux = lib.hasSuffix "-linux" system;
-  unstable = {
+  channel = {
     name = "channel";
-    value = "unstable";
+    value = "26.11";
   };
   query = {
     name = "query";
@@ -265,7 +265,7 @@ let
               {
                 template = "${nixSearchURL}/packages";
                 params = [
-                  unstable
+                  channel
                   query
                   packages
                 ];
@@ -280,7 +280,7 @@ let
               {
                 template = "${nixSearchURL}/options";
                 params = [
-                  unstable
+                  channel
                   query
                   options
                 ];
@@ -295,7 +295,7 @@ let
               {
                 template = "${nixSearchURL}/options";
                 params = [
-                  unstable
+                  channel
                   query
                   nix-darwin
                   options
@@ -311,7 +311,7 @@ let
               {
                 template = "${nixSearchURL}/options";
                 params = [
-                  unstable
+                  channel
                   query
                   home-manager
                   options

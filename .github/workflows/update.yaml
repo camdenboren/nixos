@@ -51,7 +51,7 @@ jobs:
       - uses: cachix/install-nix-action@v31
         with:
           # nix-update seems to be reliant on it for some pkgs
-          nix_path: nixpkgs=channel:nixos-unstable
+          nix_path: nixpkgs=channel:nixos-26.11
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install dependencies

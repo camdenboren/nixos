@@ -160,7 +160,9 @@ if isLinux then
               fangfrisch.enable = mkForce false;
             };
           };
-          systemd.user.services.refresh-references.enable = mkForce false;
+          home-manager.users.camdenboren.systemd.user.services.refresh-references.Install.WantedBy =
+            mkForce
+              [ ];
           home-manager.users.camdenboren.services.syncthing.enable = mkForce false;
         })
       ];

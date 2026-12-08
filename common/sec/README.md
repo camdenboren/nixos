@@ -13,7 +13,7 @@ Additional keys:
 - `dex.yaml`: add `password_env: |` with `DEX_PASSWORD_HASH=$2y$...`
   for `admin`; keep `client_secret`.
 - `chatbot-util.yaml`: `htpasswd` (`admin:$2y$...`).
-- `llm.yaml`: `htpasswd`, `basic`, and Open WebUI's
+- `llm.yaml`: `htpasswd`, `basic`, `unsloth`, and Open WebUI's
   `OLLAMA_API_CONFIGS`.
 
 ## Setup

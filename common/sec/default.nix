@@ -25,6 +25,12 @@ let
       owner = "camdenboren";
       mode = "0400";
     };
+    llm-unsloth = {
+      sopsFile = ./llm.yaml;
+      key = "unsloth";
+      owner = "camdenboren";
+      mode = "0400";
+    };
   };
   secrets =
     {

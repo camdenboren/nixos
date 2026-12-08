@@ -17,6 +17,10 @@ pkgs.testers.runNixOSTest {
           name = "reaper";
           ocr = [ "Scanning VST" ];
         }
+        {
+          name = "unsloth-desktop";
+          ocr = [ "Get Started" ];
+        }
       ];
       checkExtraApps = true;
       checkExtraClis = true;
@@ -44,6 +48,13 @@ pkgs.testers.runNixOSTest {
   nodes.machine = {
     # no gpu
     hardware.nvidia-container-toolkit.enable = mkForce false;
+
+    # no cross-host tests w/ current smoke test
+    systemd.services.healthcheck.enable = mkForce false;
+
+    # does nothing until unsloth-desktop installs everything, which can't happen
+    # w/o network access
+    home-manager.users.camdenboren.systemd.user.services.unsloth-studio.Install.WantedBy = mkForce [ ];
 
     # the InvokeAI container bind-mounts these host paths, and podman refuses
     # to start if they're missing

@@ -11,8 +11,8 @@
 let
   jsonFormat = pkgs.formats.json { };
   network.api_url = "https://llm.home.local";
-  network.ollama_proxy = "http://127.0.0.1:11435";
-  isVM = lib.hasSuffix "vm" hostname;
+  network.api_url2 = "https://unsloth.home.local";
+  isWork = lib.hasPrefix "mac" hostname;
   isDarwin = lib.hasSuffix "-darwin" system;
   mcp = import ../../../../dot/agents/mcp.nix { inherit pkgs; };
   rtkEnv = {
@@ -226,9 +226,9 @@ in
       '';
 
       settings = {
-        defaultModel = if isDarwin then "gpt-6.2-sol" else "deepseek-v4.1-flash";
-        defaultProvider = if isDarwin then "openai" else "opencode-go";
-        defaultThinkingLevel = if isDarwin then "medium" else "low";
+        defaultModel = if isWork then "gpt-6.2-sol" else "unsloth/Qwen4-35B-A3B-GGUF:UD-Q3_K_XL";
+        defaultProvider = if isWork then "openai" else "unsloth";
+        defaultThinkingLevel = if isWork then "medium" else "low";
         packages = [
           "${pkgs.pi-lsp}/lib/pi-lsp"
           "${pkgs.rtk.src}/hooks/pi/rtk.ts"
@@ -237,8 +237,21 @@ in
         ];
       };
 
-      models = {
+      models = lib.mkIf (!isWork) {
         providers = {
+          unsloth = {
+            api = "openai-completions";
+            apiKey = "!cat /run/secrets/llm-unsloth";
+            baseUrl = "${network.api_url2}/v1";
+            models = [
+              {
+                # Q3_K_XL hits ~45 t/s @ 128k context EVEN WITH apps open
+                id = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q3_K_XL";
+                name = "Qwen4";
+                reasoning = true;
+              }
+            ];
+          };
           ollama = {
             api = "openai-completions";
             apiKey = "ollama";
@@ -261,45 +274,10 @@ in
 
     zed-editor.userSettings = {
       agent = {
-        enabled = !isVM;
+        enabled = true;
         button = false;
         dock = "right";
         threads_sidebar.position = "right";
-        default_model = {
-          provider = "ollama";
-          model = "qwen4:latest";
-        };
-      };
-
-      edit_predictions = {
-        mode = "subtle";
-        provider = "ollama";
-        ollama = {
-          api_url = network.ollama_proxy;
-          model = "qwen2.5-coder:14b-base-2k";
-          prompt_format = "infer";
-          max_output_tokens = 8;
-        };
-      };
-
-      language_models = {
-        ollama = {
-          api_url = network.ollama_proxy;
-          available_models = [
-            {
-              name = "qwen4:latest";
-              max_tokens = 131072;
-              supports_tools = true;
-              keep_alive = "30m";
-            }
-            {
-              name = "gpt-oss:latest";
-              max_tokens = 131072;
-              supports_tools = true;
-              keep_alive = "30m";
-            }
-          ];
-        };
       };
 
       agent_servers = {
@@ -307,24 +285,6 @@ in
           type = "custom";
           command = "${pkgs.pi-acp}/bin/pi-acp";
           env = rtkEnv;
-        };
-      };
-
-      context_servers = {
-        kiwix-mcp =
-          # avoids conflicting w/ media's service used by open-webui
-          if (hostname != "media") then
-            {
-              command = "${pkgs.kiwix-mcp}/bin/kiwix-mcp";
-              env.KIWIX_BASE_URL = "https://archive.home.local";
-            }
-          else
-            {
-              url = "http://localhost:8000/mcp";
-            };
-        xerj = lib.mkIf (!isVM) {
-          command = "${pkgs.xerj-bin}/bin/xerj";
-          args = [ "mcp" ];
         };
       };
     };

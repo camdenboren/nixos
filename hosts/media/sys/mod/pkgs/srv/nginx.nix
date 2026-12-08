@@ -43,6 +43,7 @@ let
     photos = toString 2283;
     design = toString 9001;
     archive = toString 9095;
+    unsloth = toString 8888;
     homepage = toString 8082;
   };
   domains = {
@@ -68,6 +69,7 @@ let
     photos = "photos.${baseDomain}";
     design = "design.${baseDomain}";
     archive = "archive.${baseDomain}";
+    unsloth = "unsloth.${baseDomain}";
     syncMain = "sync-main.${baseDomain}";
   };
 
@@ -408,6 +410,22 @@ in
             proxy_send_timeout 600s;
           '';
           basicAuthFile = config.sops.secrets.llm-htpasswd.path;
+        };
+      };
+
+      "${domains.unsloth}" = {
+        forceSSL = true;
+        useACMEHost = baseDomain;
+        extraConfig = sensitiveAccess;
+        locations."/" = {
+          proxyPass = "${urls.main}:${ports.unsloth}";
+          proxyWebsockets = true;
+          extraConfig = proxyHeaders + ''
+            proxy_buffering off;
+            proxy_request_buffering off;
+            proxy_read_timeout 600s;
+            proxy_send_timeout 600s;
+          '';
         };
       };
 

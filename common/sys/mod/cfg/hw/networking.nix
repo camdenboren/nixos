@@ -7,6 +7,7 @@
 }:
 
 let
+  isWork = lib.hasPrefix "mac" hostname;
   isDarwin = lib.hasSuffix "-darwin" system;
   isLinux = !isDarwin;
   ports = [
@@ -35,7 +36,7 @@ let
   ]
   # works in tandem w/ nginx's allow/deny rules to ensure my work device can't
   # access nor exfiltrate sensitive info
-  ++ lib.optionals isLinux [
+  ++ lib.optionals (!isWork) [
     "dex.home.local"
     "box.home.local"
     "car.home.local"
@@ -47,6 +48,7 @@ let
     "money.home.local"
     "vault.home.local"
     "photos.home.local"
+    "unsloth.home.local"
     "sync-main.home.local"
   ];
 in
@@ -76,11 +78,12 @@ lib.recursiveUpdate
           iptables -C nixos-fw -p tcp -s 192.168.1.78 --dport 9090 -j nixos-fw-accept 2>/dev/null || iptables -I nixos-fw 1 -p tcp -s 192.168.1.78 --dport 9090 -j nixos-fw-accept
           iptables -C nixos-fw -p tcp -s 192.168.1.78 --dport 8384 -j nixos-fw-accept 2>/dev/null || iptables -I nixos-fw 1 -p tcp -s 192.168.1.78 --dport 8384 -j nixos-fw-accept
           iptables -C nixos-fw -p tcp -s 192.168.1.78 --dport 11434 -j nixos-fw-accept 2>/dev/null || iptables -I nixos-fw 1 -p tcp -s 192.168.1.78 --dport 11434 -j nixos-fw-accept
+          iptables -C nixos-fw -p tcp -s 192.168.1.78 --dport 8888 -j nixos-fw-accept 2>/dev/null || iptables -I nixos-fw 1 -p tcp -s 192.168.1.78 --dport 8888 -j nixos-fw-accept
         '';
       }
       // lib.optionalAttrs (hostname == "main" && config.networking.nftables.enable) {
         extraInputRules = ''
-          ip saddr 192.168.1.78 tcp dport { 8384, 9090, 11434 } accept
+          ip saddr 192.168.1.78 tcp dport { 8384, 8888, 9090, 11434 } accept
         '';
       };
 

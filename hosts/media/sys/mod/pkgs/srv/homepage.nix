@@ -34,6 +34,7 @@ let
     photos = "https://photos.${baseDomain}/";
     design = "https://design.${baseDomain}/";
     archive = "https://archive.${baseDomain}/";
+    unsloth = "https://unsloth.${baseDomain}/";
     syncMain = "https://sync-main.${baseDomain}/";
   };
   icons = {
@@ -152,6 +153,13 @@ in
               icon = "invoke-ai";
               href = URLs.image;
               siteMonitor = URLs.image;
+            };
+          }
+          {
+            Unsloth = {
+              icon = "sh-unsloth";
+              href = URLs.unsloth;
+              siteMonitor = URLs.unsloth;
             };
           }
           {

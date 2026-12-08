@@ -56,8 +56,8 @@ let
     chatbot-util = "admin:$2y$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW\n";
     llm-htpasswd = "llm:$2y$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW\n";
     llm-basic = "Basic bGxtOnNtb2tlLXRlc3Qtb25seQ==\n";
+    llm-unsloth = "bGxtOnNtb2tlLXRlc3Qtb25seQ\n";
     llm-openwebui = ''
-      OLLAMA_BASE_URLS=https://llm.home.local;http://localhost:11434
       OLLAMA_API_CONFIGS={"0":{"headers":{"Authorization":"Basic bGxtOnNtb2tlLXRlc3Qtb25seQ=="}}}
     '';
     dex = "smoke-test-only-oidc-client-secret\n";

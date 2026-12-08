@@ -39,7 +39,7 @@ jobs:
     name: ${{ matrix.host-name }}
     runs-on: ${{ matrix.os-label }}
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7.0.1
 
       - uses: cachix/install-nix-action@v31.11.5
         with:

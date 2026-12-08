@@ -10,13 +10,6 @@ let
   workflowTemplate = ../../../dot/LaunchApplication.workflow;
   script = pkgs.writeShellScriptBin "replace-configs" ''
     set -euo pipefail
-    if test -d ~/Library/Application\ Support/FreeTube; then
-      echo "Removing configs for: freetube"
-      rm -f ~/Library/Application\ Support/FreeTube/settings.db
-      echo -e "Copying dotfiles for: freetube"
-      cp -r ~/.config/FreeTube/settings.db ~/Library/Application\ Support/FreeTube
-    fi
-
     if test -d ~/.config/linearmouse; then
       echo "Removing configs for: linearmouse"
       rm -f ~/.config/linearmouse/linearmouse.json

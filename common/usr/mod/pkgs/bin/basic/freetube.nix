@@ -1,5 +1,7 @@
 {
+  config,
   lib,
+  pkgs,
   system,
   hostname,
   ...
@@ -7,12 +9,25 @@
 
 let
   isDarwin = lib.hasSuffix "-darwin" system;
+  darwinConfigDir = "${config.home.homeDirectory}/Library/Application Support/FreeTube";
 in
 {
+  # keep hm's generated settings, but corect the location on macOS
+  xdg.configFile."FreeTube/hm_settings.db" = lib.mkIf (isDarwin && config.programs.freetube.enable) {
+    target = "${darwinConfigDir}/hm_settings.db";
+    onChange = lib.mkForce ''
+      run ${pkgs.coreutils}/bin/install -m644 $VERBOSE_ARG ${
+        lib.escapeShellArgs [
+          "${darwinConfigDir}/hm_settings.db"
+          "${darwinConfigDir}/settings.db"
+        ]
+      }
+    '';
+  };
+
   programs.freetube = {
     enable = true;
 
-    # doesn't put settings.db in correct location on mac, so it's copied by the replace-configs agent
     settings = {
       bounds = {
         x = if isDarwin then 136 else 925;

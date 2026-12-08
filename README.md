@@ -1,6 +1,7 @@
 # ❄️ NixOS + Nix-Darwin Config ❄️
 
 ![Dynamic Badge](https://img.shields.io/github/actions/workflow/status/camdenboren/nixos/build.yaml?branch=main&style=for-the-badge)
+![Dynamic Badge](https://img.shields.io/github/actions/workflow/status/camdenboren/nixos/test.yaml?branch=main&style=for-the-badge&label=Tests)
 
 ## Introduction
 

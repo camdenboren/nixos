@@ -2,7 +2,7 @@ name: scan
 
 on:
   push:
-    branches-ignore: ["update*"]
+    branches-ignore: ["update*", "dependabot*"]
     paths:
       - "flake.lock"
   pull_request:

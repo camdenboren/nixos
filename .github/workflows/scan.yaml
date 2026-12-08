@@ -66,11 +66,11 @@ jobs:
     runs-on: ${{ matrix.os-label }}
     steps:
       - if: ${{ matrix.host-name == 'main' || matrix.host-name == 'media' }}
-        uses: insightsengineering/disk-space-reclaimer@v1
+        uses: insightsengineering/disk-space-reclaimer@v1.1.2
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6.1.0
 
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v31.11.5
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
           extra_nix_config: |
@@ -86,7 +86,7 @@ jobs:
           generate_summary_for: job
 
       - if: ${{ !(matrix.nixbuild && env.NIXBUILD_TOKEN != '') }}
-        uses: nix-community/cache-nix-action@v7
+        uses: nix-community/cache-nix-action@v7.0.2
         with:
           primary-key: nix-${{ matrix.host-name }}-${{ hashFiles('**/flake.lock') }}
           save: false

@@ -20,6 +20,7 @@ in
       nix-init
       nix-update
       gh
+      gh-actions-lock
       harper
       fd
       jq

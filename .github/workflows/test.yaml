@@ -72,7 +72,7 @@ jobs:
         run: nix build .#checks.${{ matrix.system }}.${{ matrix.host-name }}
 
       - name: Upload test screenshots
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: smoke-${{ matrix.host-name }}
           path: result/**/*.png
@@ -123,7 +123,7 @@ jobs:
 
       - name: Upload test screenshots
         if: always()
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: smoke-mac
           path: ${{ runner.temp }}/smoke-artifacts/*.png

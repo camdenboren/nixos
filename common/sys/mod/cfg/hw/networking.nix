@@ -43,6 +43,7 @@ let
     "log.home.local"
     "sync.home.local"
     "chat.home.local"
+    "todo.home.local"
     "notes.home.local"
     "image.home.local"
     "money.home.local"

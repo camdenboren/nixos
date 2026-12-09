@@ -228,7 +228,7 @@ in
       settings = {
         defaultModel = if isWork then "gpt-6.2-sol" else "unsloth/Qwen4-35B-A3B-GGUF:UD-Q3_K_XL";
         defaultProvider = if isWork then "openai" else "unsloth";
-        defaultThinkingLevel = if isWork then "medium" else "low";
+        defaultThinkingLevel = "medium";
         packages = [
           "${pkgs.pi-lsp}/lib/pi-lsp"
           "${pkgs.rtk.src}/hooks/pi/rtk.ts"

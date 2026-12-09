@@ -18,9 +18,10 @@ run `gh --version` as the configured user, verify the Home Manager
 `ollama.service` starts, and wait for its local `/api/version` endpoint. This
 checks Ollama startup without downloading models or requiring GPU inference.
 
-`media` additionally checks nginx startup, its HTTP-to-HTTPS redirect, and
-static HTTPS content at `draw.home.local`. TLS is verified against the
-VM-generated minica CA. This does not require backend credentials or exercise
+`media` additionally checks nginx startup, its HTTP-to-HTTPS redirect, static
+HTTPS content at `draw.home.local`, and the will-be-done `/api/health`
+endpoint at `todo.home.local`. TLS is verified against the VM-generated
+minica CA. This does not require backend credentials or exercise
 the full homelab.
 
 `media` also starts the Penpot frontend container (`serviceChecks`), which

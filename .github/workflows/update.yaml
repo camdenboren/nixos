@@ -88,6 +88,7 @@ jobs:
             "rare -u"
             "span -u"
             "ssq -u"
+            "will-be-done"
             "workerd -u"
             "xerj-bin -u"
           )

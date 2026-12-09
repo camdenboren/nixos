@@ -51,6 +51,7 @@ pkgs.testers.runNixOSTest {
         "redis-immich"
         "redis-outline"
         "vaultwarden"
+        "will-be-done"
         "xerj"
       ];
       extraChecks = ''
@@ -75,6 +76,17 @@ pkgs.testers.runNixOSTest {
                 "--resolve gist.home.local:443:127.0.0.1 "
                 "--cacert /var/lib/acme/home.local/chain.pem "
                 "https://gist.home.local/healthcheck"
+            )
+
+        with subtest("Will-be-done responds through its proxied vhost"):
+            machine.wait_for_unit("will-be-done.service")
+            machine.wait_for_open_port(3001, "127.0.0.1")
+            machine.succeed(
+                "curl --fail --silent --show-error --max-time 30 "
+                "--noproxy '*' "
+                "--resolve todo.home.local:443:127.0.0.1 "
+                "--cacert /var/lib/acme/todo.home.local/chain.pem "
+                "https://todo.home.local/api/health"
             )
 
         with subtest("Readest responds through its proxied vhost"):

@@ -17,6 +17,7 @@ defaults, so keep those defaults aligned with this table when changing inputs.
 | `photos`                | Immich `:2283`                                      | [immich.nix](immich.nix)                                                                                  |
 | `archive`               | Kiwix `:9095`                                       | [kiwix.nix](kiwix.nix)                                                                                    |
 | `notes`, `dex`          | Outline `:3000`, Dex `:5556`                        | [outline.nix](outline.nix); OIDC login                                                                    |
+| `todo`                  | will-be-done `:3001`                                | [will-be-done/default.nix](will-be-done/default.nix); custom module/package; Outline owns `:3000`       |
 | `llm`                   | main `192.168.1.88:11434`                           | [nginx.nix](nginx.nix); basic auth; main admits media only                                                |
 | `gist`                  | Opengist `:6157`                                    | [opengist/default.nix](opengist/default.nix)                                                              |
 | `omdb`                  | OMDb lookup workerd backend (`:6000`)               | [omdb-lookup.nix](omdb-lookup.nix)                                                                        |

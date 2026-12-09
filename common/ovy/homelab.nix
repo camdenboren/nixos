@@ -9,6 +9,7 @@ _:
       epg = prev.callPackage ../drv/epg { };
       omdb-lookup = prev.callPackage ../drv/omdb-lookup { };
       outline-export = prev.callPackage ../drv/outline-export { };
+      will-be-done = prev.callPackage ../drv/will-be-done { };
       workerd = prev.callPackage ../drv/workerd { };
       container-images = prev.callPackage ../drv/container-images { };
     })

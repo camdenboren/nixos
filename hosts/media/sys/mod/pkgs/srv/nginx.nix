@@ -554,10 +554,10 @@ in
         };
       };
 
-      # Created by their respective service modules, which don't expose the
-      # full nginx vhost submodule, so add the access rules here.
+      # Created by their respective service modules, so add the access rules here
       "alc.${baseDomain}".extraConfig = commonAccess;
       "pdf.${baseDomain}".extraConfig = commonAccess;
+      "todo.${baseDomain}".extraConfig = sensitiveAccess;
     };
   };
 

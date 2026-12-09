@@ -26,6 +26,7 @@ let
     omdb = "https://omdb.${baseDomain}/";
     gist = "https://gist.${baseDomain}/";
     read = "https://read.${baseDomain}/";
+    todo = "https://todo.${baseDomain}/";
     notes = "https://notes.${baseDomain}/";
     media = "https://media.${baseDomain}/";
     image = "https://image.${baseDomain}/";
@@ -309,6 +310,13 @@ in
               icon = "syncthing";
               href = URLs.syncMain;
               siteMonitor = URLs.syncMain;
+            };
+          }
+          {
+            Todo = {
+              icon = "sh-will-be-done";
+              href = URLs.todo;
+              siteMonitor = URLs.todo;
             };
           }
           {

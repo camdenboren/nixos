@@ -9,9 +9,9 @@ jobs:
   inputs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7.0.1
 
-      - uses: cachix/install-nix-action@v31.11.5
+      - uses: cachix/install-nix-action@v32.1.0
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -46,9 +46,9 @@ jobs:
       # container-images prefetches (downloads) whole images
       - uses: insightsengineering/disk-space-reclaimer@v1.1.2
 
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7.0.1
 
-      - uses: cachix/install-nix-action@v31.11.5
+      - uses: cachix/install-nix-action@v32.1.0
         with:
           # nix-update seems to be reliant on it for some pkgs
           nix_path: nixpkgs=channel:nixos-26.11

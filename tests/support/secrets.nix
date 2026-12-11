@@ -41,6 +41,9 @@ let
       ZO_ROOT_USER_EMAIL=smoke@example.invalid
       ZO_ROOT_USER_PASSWORD=Smoke-test-only-password-123!
     '';
+    github = ''
+      GH_TOKEN=long-token
+    '';
     healthcheck = ''
       NTFY_URL=https://ntfy.example.invalid/smoke-test-only
     '';

@@ -20,14 +20,28 @@ let
     RTK_DB_PATH = "${config.home.homeDirectory}/rtk/history.db";
   };
 
+  # link local extensions s.t. they show up as plain `name` in pi
+  mkExtension =
+    name:
+    let
+      src = ../../../../dot/agents/extensions/${name};
+      entry = "${src}/index.ts";
+    in
+    assert lib.assertMsg (builtins.pathExists entry) "mkExtension ${name}: missing ${entry}";
+    "${
+      pkgs.linkFarm name [
+        {
+          inherit name;
+          path = src;
+        }
+      ]
+    }/${name}/index.ts";
+
   allowPaths = [
     "."
     "/tmp"
     "~/rtk"
     "${config.xdg.cacheHome}/nix"
-    "~/Documents/Repos/nixpkgs"
-    "~/Documents/Repos/nix-darwin"
-    "~/Documents/Repos/home-manager"
   ];
 
   allowReadPaths = [
@@ -38,6 +52,7 @@ let
     "/nix/var/nix/daemon-socket"
     "/nix/var/nix/profiles"
     "/etc/nix"
+    "~/Documents/Repos/Reference"
     "${config.xdg.configHome}/nix"
     "${config.xdg.stateHome}/nix"
     "${config.xdg.cacheHome}/nix"
@@ -95,10 +110,12 @@ let
         "rsync *" = "deny";
         "history" = "deny";
         "history *" = "deny";
-        "systemctl" = "deny";
-        "systemctl *" = "deny";
-        "journalctl" = "deny";
-        "journalctl *" = "deny";
+        "fd * /nix/store *" = "deny";
+        "fd * /nix/store/ *" = "deny";
+        "find /nix/store *" = "deny";
+        "find /nix/store/ *" = "deny";
+        "find * /nix/store *" = "deny";
+        "find * /nix/store/ *" = "deny";
         "gh *" = "ask";
         "git *" = "ask";
         "git add" = "allow";
@@ -154,7 +171,6 @@ in
       with pkgs;
       [
         ripgrep
-        xerj-bin
         rtk
       ]
       ++ lib.optionals (!isDarwin) [
@@ -216,6 +232,14 @@ in
         suggest manual alternatives instead. Additionally, some command
         sanitation is also applied to preserve tokens.
 
+        ~/Documents/Repos/Reference/<name> symlinks directly to the current
+        /nix/store source tree of each upstream project pinned by this config
+        (e.g., nixpkgs, home-manager, jellyfin, zed, etc.).
+        ~/Documents/Repos/Reference/metadata holds recent GitHub issue/PR
+        metadata (JSON) for nixpkgs, nix-darwin, and home-manager. Read these in
+        place instead of cloning or fetching upstream code — the symlinks
+        refresh on every system rebuild.
+
         Default to pi-lsp for checking most file edits since targeted LSP
         diagnostics/fixes on a few edited files would be faster than a
         full-project lint/typecheck — e.g., for exact-range diagnostics or a
@@ -234,6 +258,7 @@ in
           "${pkgs.rtk.src}/hooks/pi/rtk.ts"
           "${pkgs.pi-sandbox}/lib/pi-sandbox/index.ts"
           "${pkgs.pi-permission-system}/lib/pi-permission-system/index.ts"
+          "${mkExtension "nix-find"}"
         ];
       };
 

@@ -12,11 +12,13 @@ nix build .#checks.x86_64-linux.media
 nix build .#checks.aarch64-linux.macvm
 ```
 
-Every host tests LibreWolf, Zed, Ghostty, Nautilus, and git. `main`
-additionally checks REAPER. `main` and `media` also test several extra apps,
-run `gh --version` as the configured user, verify the Home Manager
-`ollama.service` starts, and wait for its local `/api/version` endpoint. This
-checks Ollama startup without downloading models or requiring GPU inference.
+Every host tests LibreWolf, Zed, Ghostty, Nautilus, and git, plus the
+home-manager reference symlink for nixpkgs at
+`~/Documents/Repos/Reference/nixpkgs`. `main` additionally checks REAPER. `main`
+and `media` also test several extra apps, run `gh --version` as the configured
+user, verify the Home Manager `ollama.service` starts, and wait for its local
+`/api/version` endpoint. This checks Ollama startup without downloading models
+or requiring GPU inference.
 
 `media` additionally checks nginx startup, its HTTP-to-HTTPS redirect, static
 HTTPS content at `draw.home.local`, and the will-be-done `/api/health`

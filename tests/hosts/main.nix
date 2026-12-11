@@ -28,7 +28,6 @@ pkgs.testers.runNixOSTest {
       checkExtraServices = true;
       checkExtraUserServices = true;
       serviceChecks = [
-        "xerj"
         "podman-invokeai-invokeai-cuda"
       ];
       extraChecks = ''

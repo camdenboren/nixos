@@ -90,7 +90,6 @@ jobs:
             "ssq -u"
             "will-be-done"
             "workerd -u"
-            "xerj-bin -u"
           )
           FAILED=()
           for entry in "${PKGS[@]}"; do

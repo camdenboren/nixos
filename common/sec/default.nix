@@ -19,6 +19,9 @@ let
     };
     vector.restartUnits = [ "vector.service" ];
     nixbuild.key = "ssh_key";
+    github = {
+      owner = "camdenboren";
+    };
     llm-basic = {
       sopsFile = ./llm.yaml;
       key = "basic";
@@ -102,6 +105,7 @@ let
       # The macOS wrapper sources the file as this user.
       mac = {
         fetch-rs.owner = "camdenboren";
+        github.owner = "camdenboren";
         inherit (shared) llm-basic;
       };
     }

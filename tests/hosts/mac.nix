@@ -24,7 +24,6 @@ darwinConfiguration.extendModules {
       ];
       serviceChecks = [
         "chatbot-util"
-        "xerj"
       ];
       extraChecks = ''
         # oneshot user services create the expected resources

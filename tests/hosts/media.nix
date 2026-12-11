@@ -53,7 +53,6 @@ pkgs.testers.runNixOSTest {
         "vaultwarden"
         "will-be-done"
         "will-be-done-alerts"
-        "xerj"
       ];
       extraChecks = ''
         with subtest("nginx serves Draw.io over HTTPS"):

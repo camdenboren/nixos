@@ -13,6 +13,7 @@ in
   imports = [
     ./keybinds.nix
     ./rice.nix
+    ./reference.nix
   ]
   ++ lib.optionals isLinux [
     ./gnome.nix

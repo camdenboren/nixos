@@ -30,6 +30,27 @@ let
   isLinux = pkgs.stdenv.hostPlatform.isLinux;
   isVM = lib.hasSuffix "vm" nixosConfiguration.specialArgs.hostname;
 
+  referenceCheck =
+    if isLinux then
+      ''
+        with subtest("reference source link for nixpkgs"):
+            machine.succeed("test -L /home/camdenboren/Documents/Repos/Reference/nixpkgs")
+            target = machine.succeed("readlink /home/camdenboren/Documents/Repos/Reference/nixpkgs").strip()
+            assert target.startswith("/nix/store/"), target
+            machine.succeed("test -e /home/camdenboren/Documents/Repos/Reference/nixpkgs")
+      ''
+    else
+      ''
+        link="/Users/runner/Documents/Repos/Reference/nixpkgs"
+        test -L "$link"
+        target="$(readlink "$link")"
+        case "$target" in
+          /nix/store/*) ;;
+          *) echo "unexpected reference target: $target" >&2; exit 1 ;;
+        esac
+        test -e "$link"
+      '';
+
   # identical for linux + darwin - apps + services are specified in
   # associated target-platform attrsets
   librewolfArgs = [
@@ -251,6 +272,7 @@ if isLinux then
         ''}
 
         ${lib.optionalString (extraChecks != null) extraChecks}
+        ${referenceCheck}
 
         # we run these last since they generally take the longest
         apps = ${builtins.toJSON _appChecks}
@@ -449,6 +471,7 @@ else
             ) _userServiceChecks}
 
             ${lib.optionalString (extraChecks != null) extraChecks}
+            ${referenceCheck}
 
             ${lib.concatMapStringsSep "\n" (
               app:

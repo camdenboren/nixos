@@ -303,6 +303,7 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "readest-src": "readest-src",
         "sops-nix": "sops-nix",
+        "will-be-done-alerts": "will-be-done-alerts",
         "yt-x": "yt-x"
       }
     },
@@ -359,6 +360,26 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "will-be-done-alerts": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796959070,
+        "narHash": "sha256-pth5yNWY3H5VGA0z7P3fgYpjXiROy5akLBnUrQwzPNo=",
+        "owner": "camdenboren",
+        "repo": "will-be-done-alerts",
+        "rev": "4730969fffa9199e93e904e296949da4fbbe80fb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "camdenboren",
+        "repo": "will-be-done-alerts",
         "type": "github"
       }
     },

@@ -33,6 +33,7 @@
     ./unbound.nix
     ./vaultwarden.nix
     ./will-be-done
+    ./will-be-done-alerts
 
     # Common
     ../../../../../../common/sys/mod/pkgs/srv/utils

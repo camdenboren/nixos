@@ -82,6 +82,13 @@ let
       S3_SECRET_ACCESS_KEY=smoke-test-only-minio
     '';
     tailscale = "tskey-auth-smoke-test-only-not-valid\n";
+    will-be-done-alerts = ''
+      WBD_SERVER_URL=https://todo.example.invalid
+      WBD_SPACE_ID=smoke-test-only
+      WBD_API_TOKEN=smoke-test-only
+      NTFY_TOPIC=smoke-test-only
+      NTFY_URL=https://ntfy.example.invalid/smoke-test-only
+    '';
   };
   declared = config.sops.secrets;
   installFixture =

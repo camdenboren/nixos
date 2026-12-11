@@ -53,6 +53,7 @@ let
           restartUnits = [ "homebox.service" ];
         };
         omdb-lookup.restartUnits = [ "omdb-lookup.service" ];
+        will-be-done-alerts.restartUnits = [ "will-be-done-alerts.service" ];
         openobserve.restartUnits = [ "openobserve.service" ];
         penpot.restartUnits = [
           "podman-penpot-penpot-postgres.service"

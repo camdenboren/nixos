@@ -52,6 +52,7 @@ pkgs.testers.runNixOSTest {
         "redis-outline"
         "vaultwarden"
         "will-be-done"
+        "will-be-done-alerts"
         "xerj"
       ];
       extraChecks = ''

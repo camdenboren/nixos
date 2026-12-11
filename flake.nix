@@ -50,6 +50,10 @@
       url = "github:readest/readest";
       flake = false;
     };
+    will-be-done-alerts = {
+      url = "github:camdenboren/will-be-done-alerts";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

@@ -6,3 +6,7 @@ updates:
       interval: "cron"
       cronjob: "0 8 5,19 * *"
       timezone: "America/Chicago"
+    groups:
+      actions:
+        patterns:
+          - "*"

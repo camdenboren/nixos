@@ -134,7 +134,7 @@ in
       blur = false;
     };
     "org/gnome/shell/extensions/one-window-wonderland" = {
-      ignore-list = lib.mkIf (hostname == "main") "REAPER";
+      ignore-list = lib.mkIf (hostname == "main") "REAPER, Zed";
       gap-size = 0;
     };
     "org/gnome/shell/extensions/just-perfection" = {

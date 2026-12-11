@@ -277,6 +277,7 @@ in
         enabled = true;
         button = false;
         dock = "right";
+        notify_when_agent_waiting = "all_screens";
         threads_sidebar.position = "right";
       };
 

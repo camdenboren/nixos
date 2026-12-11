@@ -430,6 +430,7 @@ else
         flakePath = mkForce "/Users/${user}/etc/nixos";
       };
       sops.secrets = {
+        github.owner = mkForce user;
         fetch-rs.owner = mkForce user;
         llm-basic.owner = mkForce user;
       };

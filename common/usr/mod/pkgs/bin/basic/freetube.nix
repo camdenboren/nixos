@@ -27,25 +27,21 @@ in
 
   programs.freetube = {
     enable = true;
-    package =
-      if isDarwin then
-        null
-      else
-        (pkgs.freetube.overrideAttrs rec {
-          pname = "freetube";
-          version = "0.26.1";
-          src = pkgs.fetchFromGitHub {
-            owner = "FreeTubeApp";
-            repo = "FreeTube";
-            tag = "v${version}-beta";
-            hash = "sha256-usQGw3BSiAhzUpFgew+bo50K2s4bSCJk0CvwLXnae20=";
-          };
-          pnpmDeps = pkgs.fetchPnpmDeps {
-            inherit pname version src;
-            fetcherVersion = 4;
-            hash = "sha256-7cxg384UNK7hIGlwxwxXpn6z8nERmb62Wb9j7MsOfbE=";
-          };
-        });
+    package = pkgs.freetube.overrideAttrs rec {
+      pname = "freetube";
+      version = "0.26.1";
+      src = pkgs.fetchFromGitHub {
+        owner = "FreeTubeApp";
+        repo = "FreeTube";
+        tag = "v${version}-beta";
+        hash = "sha256-usQGw3BSiAhzUpFgew+bo50K2s4bSCJk0CvwLXnae20=";
+      };
+      pnpmDeps = pkgs.fetchPnpmDeps {
+        inherit pname version src;
+        fetcherVersion = 4;
+        hash = "sha256-7cxg384UNK7hIGlwxwxXpn6z8nERmb62Wb9j7MsOfbE=";
+      };
+    };
 
     settings = {
       bounds = {

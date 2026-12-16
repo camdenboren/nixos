@@ -250,7 +250,7 @@ in
       '';
 
       settings = {
-        defaultModel = if isWork then "gpt-6.2-sol" else "unsloth/Qwen4-35B-A3B-GGUF:UD-Q3_K_XL";
+        defaultModel = if isWork then "gpt-6.2-sol" else "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";
         defaultProvider = if isWork then "openai" else "unsloth";
         defaultThinkingLevel = "medium";
         packages = [
@@ -270,8 +270,8 @@ in
             baseUrl = "${network.api_url2}/v1";
             models = [
               {
-                # Q3_K_XL hits ~45 t/s @ 128k context EVEN WITH apps open
-                id = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q3_K_XL";
+                # IQ4_XS hits >50 t/s @ 128k context EVEN WITH apps open
+                id = "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";
                 name = "Qwen4";
                 reasoning = true;
               }

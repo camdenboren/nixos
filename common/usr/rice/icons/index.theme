@@ -56,6 +56,11 @@ Context=Status
 Size=16
 Type=Fixed
 
+[16/places]
+Context=Places
+Size=16
+Type=Fixed
+
 # 22x22
 [22/actions]
 Context=Actions
@@ -84,6 +89,11 @@ Context=Status
 Size=22
 Type=Fixed
 
+[22/places]
+Context=Places
+Size=22
+Type=Fixed
+
 # 24x24
 [24/actions]
 Context=Actions
@@ -102,6 +112,11 @@ Type=Fixed
 
 [24/panel]
 Context=Status
+Size=24
+Type=Fixed
+
+[24/places]
+Context=Places
 Size=24
 Type=Fixed
 
@@ -242,6 +257,12 @@ Scale=2
 Size=16
 Type=Fixed
 
+[16@2x/places]
+Context=Places
+Scale=2
+Size=16
+Type=Fixed
+
 # 22x22
 [22@2x/actions]
 Context=Actions
@@ -275,6 +296,12 @@ Scale=2
 Size=22
 Type=Fixed
 
+[22@2x/places]
+Context=Places
+Scale=2
+Size=22
+Type=Fixed
+
 # 24x24
 [24@2x/actions]
 Context=Actions
@@ -290,6 +317,12 @@ Type=Fixed
 
 [24@2x/panel]
 Context=Status
+Scale=2
+Size=24
+Type=Fixed
+
+[24@2x/places]
+Context=Places
 Scale=2
 Size=24
 Type=Fixed

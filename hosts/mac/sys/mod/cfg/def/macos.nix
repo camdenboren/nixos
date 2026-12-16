@@ -48,6 +48,9 @@ in
       CustomUserPreferences = {
         "com.apple.finder" = {
           NSUserKeyEquivalents = {
+            # use command-option-shift-c to leave command-option-c free for
+            # ClickUp–note that the menu item is using curly quotes here
+            "Copy “Desktop” as Pathname" = "@~$c";
             # use control-option-d to leave command-option-d free for Duck
             Downloads = "^~d";
             "Hide Sidebar" = "~^s";

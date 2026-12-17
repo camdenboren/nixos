@@ -31,7 +31,7 @@ let
       ".#${cfgKey}Configurations.${hostname}.config.system.build.toplevel";
   isVM = lib.hasSuffix "vm" hostname;
   isOllamaServer = hostname == "main" || hostname == "media";
-  needsBuilder = system == "x86_64-linux" && hostname != "main";
+  needsBuilder = system == "x86_64-linux" && hostname != "main" && !isVM;
 in
 {
   programs.bash = {

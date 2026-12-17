@@ -7,6 +7,7 @@
 }:
 
 let
+  isVM = lib.hasSuffix "vm" hostname;
   isWork = lib.hasPrefix "mac" hostname;
   isDarwin = lib.hasSuffix "-darwin" system;
   isLinux = !isDarwin;
@@ -34,9 +35,9 @@ let
     "design.home.local"
     "archive.home.local"
   ]
-  # works in tandem w/ nginx's allow/deny rules to ensure my work device can't
-  # access nor exfiltrate sensitive info
-  ++ lib.optionals (!isWork) [
+  # works in tandem w/ nginx's allow/deny rules to ensure my work device + any
+  # VMs can't access nor exfiltrate sensitive info
+  ++ lib.optionals (!isWork && !isVM) [
     "dex.home.local"
     "box.home.local"
     "car.home.local"

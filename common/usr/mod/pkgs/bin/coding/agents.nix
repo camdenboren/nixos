@@ -12,6 +12,7 @@ let
   jsonFormat = pkgs.formats.json { };
   network.api_url = "https://llm.home.local";
   network.api_url2 = "https://unsloth.home.local";
+  isVM = lib.hasSuffix "vm" hostname;
   isWork = lib.hasPrefix "mac" hostname;
   isDarwin = lib.hasSuffix "-darwin" system;
   mcp = import ../../../../dot/agents/mcp.nix { inherit pkgs; };
@@ -81,7 +82,20 @@ let
 
     network = {
       disabled = false;
-      allowedDomains = [ "archive.home.local" ];
+      allowedDomains = [
+        "archive.home.local"
+      ]
+      ++ lib.optionals isVM [
+        "127.0.0.1"
+        "github.com"
+        "*.github.io"
+        "pypi.org"
+        "crates.io"
+        "index.crates.io"
+        "static.crates.io"
+        "registry.npmjs.org"
+        "files.pythonhosted.org"
+      ];
       allowUnixSockets = [ "/nix/var/nix/daemon-socket/socket" ];
       # above is insufficient for linux hosts
       allowAllUnixSockets = !isDarwin;
@@ -222,36 +236,63 @@ in
         else
           pkgs-unstable.pi-coding-agent;
 
-      context = ''
-        You’re running in a sandboxed environment with no access to external
-        networks (only archive.home.local is allowed) and limited filesystem
-        access—read/write is restricted to the current directory, a few repos,
-        and /tmp (nix-related directories are largely read-only). Avoid
-        operations like cloning repos from GitHub, installing packages from
-        npm, or reading network resources; if you need to fetch content,
-        suggest manual alternatives instead. Additionally, some command
-        sanitation is also applied to preserve tokens.
+      context =
+        lib.optionalString (!isVM) ''
+          You’re running in a sandboxed environment with no access to external
+          networks (only archive.home.local is allowed) and limited filesystem
+          access—read/write is restricted to the current directory, a few repos,
+          and /tmp (nix-related directories are largely read-only). Avoid
+          operations like cloning repos from GitHub, installing packages from
+          npm, or reading network resources; if you need to fetch content,
+          suggest manual alternatives instead. Additionally, some command
+          sanitation is also applied to preserve tokens.
+        ''
+        + lib.optionalString isVM ''
+          You’re running in a sandboxed environment with minimal access to
+          internal and external networks (only loopback + archive.home.local are
+          allowed internally, though things like GitHub and popular package
+          registries are also allowed externally) and limited filesystem
+          access—read/write is restricted to the current directory, a few repos,
+          and /tmp (nix-related directories are largely read-only). Feel free to
+          leverage operations like cloning repos from GitHub, installing
+          packages from npm, or reading permitted network resources.
+          Additionally, some command sanitation is also applied to preserve
+          tokens.
+        ''
+        + ''
 
-        ~/Documents/Repos/Reference/<name> symlinks directly to the current
-        /nix/store source tree of each upstream project pinned by this config
-        (e.g., nixpkgs, home-manager, jellyfin, zed, etc.).
-        ~/Documents/Repos/Reference/metadata holds recent GitHub issue/PR
-        metadata (JSON) for nixpkgs, nix-darwin, and home-manager. Read these in
-        place instead of cloning or fetching upstream code — the symlinks
-        refresh on every system rebuild.
+          ~/Documents/Repos/Reference/<name> symlinks directly to the current
+          /nix/store source tree of each upstream project pinned by this config
+          (e.g., nixpkgs, home-manager, jellyfin, zed, etc.).
+          ~/Documents/Repos/Reference/metadata holds recent GitHub issue/PR
+          metadata (JSON) for nixpkgs, nix-darwin, and home-manager. Read these
+          in place instead of cloning or fetching upstream code — the symlinks
+          refresh on every system rebuild.
 
-        Default to pi-lsp for checking most file edits since targeted LSP
-        diagnostics/fixes on a few edited files would be faster than a
-        full-project lint/typecheck — e.g., for exact-range diagnostics or a
-        source action like source.fixAll/source.organizeImports. As needed, run
-        the repo's authoritative lint/typecheck/build/test commands before
-        considering a task done; pi-lsp is a fast intermediate signal, not a
-        replacement for CI.
-      '';
+          Default to pi-lsp for checking most file edits since targeted LSP
+          diagnostics/fixes on a few edited files would be faster than a
+          full-project lint/typecheck — e.g., for exact-range diagnostics or a
+          source action like source.fixAll/source.organizeImports. As needed, run
+          the repo's authoritative lint/typecheck/build/test commands before
+          considering a task done; pi-lsp is a fast intermediate signal, not a
+          replacement for CI.
+        '';
 
       settings = {
-        defaultModel = if isWork then "gpt-6.2-sol" else "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";
-        defaultProvider = if isWork then "openai" else "unsloth";
+        defaultModel =
+          if isWork then
+            "gpt-6.2-sol"
+          else if isVM then
+            "deepseek-v4.1-flash"
+          else
+            "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";
+        defaultProvider =
+          if isWork then
+            "openai"
+          else if isVM then
+            "opencode-go"
+          else
+            "unsloth";
         defaultThinkingLevel = "medium";
         packages = [
           "${pkgs.pi-lsp}/lib/pi-lsp"
@@ -262,7 +303,7 @@ in
         ];
       };
 
-      models = lib.mkIf (!isWork) {
+      models = lib.mkIf (!isWork && !isVM) {
         providers = {
           unsloth = {
             api = "openai-completions";

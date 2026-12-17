@@ -13,6 +13,7 @@ let
     mac = "192.168.1.93";
     main = "192.168.1.88";
     media = "192.168.1.78";
+    mainvm = "192.168.1.84";
     localhost = "127.0.0.1";
     phone = "100.106.23.29";
   };
@@ -82,7 +83,10 @@ let
     ips.loopback
     ips.localhost
   ];
-  commonClients = sensitiveClients ++ [ ips.mac ];
+  commonClients = sensitiveClients ++ [
+    ips.mac
+    ips.mainvm
+  ];
   allowFrom = addrs: lib.concatMapStringsSep "\n" (ip: "allow ${ip};") addrs + "\n" + "deny all;";
   allAccess = allowFrom allClients;
   commonAccess = allowFrom commonClients;

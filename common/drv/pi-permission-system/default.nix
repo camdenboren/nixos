@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pi-permission-system";
-  version = "46.1.1";
+  version = "53.0.0";
 
   src = fetchFromGitHub {
     owner = "gotgenes";
     repo = "pi-packages";
     tag = "pi-permission-system-v${finalAttrs.version}";
-    hash = "sha256-eER62uhmwu9Tm0z4NGCQYV5/IQU4Ap6pHQKsSmIwGH4=";
+    hash = "sha256-hck3M5nBwR4ktfYlFKrqdXVFpfGhRqEUriFjdh1ILlQ=";
   };
 
   pnpmDeps =

@@ -1,34 +1,34 @@
 {
   "manager": {
-    "hash": "sha256-1F6lyAyLXfCmoI06LigWrlaGuMQcdh+k3eC4gaH8irQ=",
-    "setupName": "MPluginManager_03_04_setup.exe",
-    "time": "2026-11-27 15:11:21",
-    "version": "03.04"
+    "hash": "sha256-K6HhNR8lcIGwDPraG2tLXz9fMj6aL4Rb2eulugFq39U=",
+    "setupName": "MPluginManager_03_05_setup.exe",
+    "time": "2026-12-08 13:09:05",
+    "version": "03.05"
   },
   "packages": {
     "BINEffects_binkernel": {
       "folder": "PKG/BINEffects/binkernel",
-      "hash": "sha256-4fc93m8rcALMabX6WVaAeLCpt0Fsp/pHXxq0gHYj0Fg=",
-      "md5": "199106509484f9e512c4c211c39e89ab",
-      "version": "17.10.01"
+      "hash": "sha256-P/iAIME2JolZfshxWxaOepmS/09U0M2Kb1so02e5P1k=",
+      "md5": "4c0cbd14ac97703591f00afbe4eee053",
+      "version": "18.00.02"
     },
     "BINEffects_binkernel_avx2": {
       "folder": "PKG/BINEffects/binkernel_avx2",
-      "hash": "sha256-JK3M0d87yGsPcS+8VqCY4/rQXBDiFL6ndWyi6MQgUlQ=",
-      "md5": "1a462e1892a44e83e0fae18e2fe677dd",
-      "version": "17.10.01"
+      "hash": "sha256-amO4OHvcxA0VToqBGtlpd90HQjZb+5o4iMUvDleCdAM=",
+      "md5": "d789b9705197d146832b38578070fbdb",
+      "version": "18.00.02"
     },
     "BINEffects_binx64": {
       "folder": "PKG/BINEffects/binx64",
-      "hash": "sha256-hmJTAYs3kmUup+6V2EGko1WfX7habDIG0D7qufCIhYA=",
-      "md5": "fec4a639cf22615f7745a493afbf7b63",
-      "version": "17.10.00"
+      "hash": "sha256-a+1p88ZTzUqJCEHG0mtNambmBn6jM70WCYlgIYuEdik=",
+      "md5": "fae70e2fd329813e795ca9f8d0042f90",
+      "version": "18.00.00"
     },
     "GLOBAL": {
       "folder": "PKG/GLOBAL",
-      "hash": "sha256-gqfroAGjBfi1SM3P+jWXpFYvdmsrTd1xXTM+fnyMXhc=",
-      "md5": "658e064cff9cc9461373feeba7112c43",
-      "version": "17.07.00"
+      "hash": "sha256-5Sz9+XW7jM2BySzsv/t1EPJwj+0+hbPl1ip8LTEnPKA=",
+      "md5": "5ae9c2f3d26a68216e36e176533d0dcc",
+      "version": "18.00.00"
     },
     "GLOBAL_BYPLUGIN": {
       "folder": "PKG/GLOBAL_BYPLUGIN",
@@ -128,21 +128,21 @@
     },
     "USER_MSOUNDFACTORY_OPTIONAL": {
       "folder": "PKG/USER_MSOUNDFACTORY_OPTIONAL",
-      "hash": "sha256-EUDkJiN7JUQYes9VR6/7yw/5hUGIXPaIS1UQ8lROaTU=",
-      "md5": "97d967ff40293bc2db5de41999b24955",
-      "version": "17.09.01"
+      "hash": "sha256-UTvUq3kqx4znLcjBUv6JPEuufFHTzoF25/utZqJstEE=",
+      "md5": "f4ca5856f8b2a4c544697a9f54e06505",
+      "version": "18.00.00"
     },
     "USER_PRESETS": {
       "folder": "PKG/USER_PRESETS",
-      "hash": "sha256-QMJCAMA2by2oC6jxLahVasNksTR5AQQpVwZjrupmd00=",
-      "md5": "7e71e12a5ed13dec76c8a56ecc90a76d",
-      "version": "17.10.01"
+      "hash": "sha256-dW9I7VkUcy12J9YCLJ4HNIO2dWps0qoqVRLeV3LXE+4=",
+      "md5": "d1bf9f56234899d49f3b9d749abef676",
+      "version": "18.00.01"
     },
     "USER_PRESETS_BYPLUGIN": {
       "folder": "PKG/USER_PRESETS_BYPLUGIN",
-      "hash": "sha256-5GNI4sVJu8llf0X4YNRWEsPqN5fqh9DUAunxbGx2EVg=",
-      "md5": "7ab3785fa708a887a35e582ee0092e7c",
-      "version": "17.10.00"
+      "hash": "sha256-ZN2LK9DSN+6xmJIVdIaleY5Pzu3LUcjhutSB41jLDno=",
+      "md5": "f6cb1f1e2c82c8bd545d9fb0d1f6caff",
+      "version": "18.00.00"
     }
   }
 }

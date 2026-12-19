@@ -77,7 +77,6 @@ jobs:
             "kotelnikov -u"
             "loudmax -u"
             "maudioplugins -u"
-            "neural-amp-modeler-lv2"
             "nova -u"
             "omdb-lookup --version=branch"
             "outline-export"

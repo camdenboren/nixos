@@ -7,7 +7,7 @@ _:
     ./homelab.nix
     ./icons.nix
     ./personal.nix
-    ./plugins.nix
+    ./plugins
     ./readest.nix
   ];
 }

@@ -24,14 +24,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "workerd";
-  version = "1.20261203.1";
+  version = "1.20261217.1";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/@cloudflare/workerd-${npmPlatform}/-/workerd-${npmPlatform}-${finalAttrs.version}.tgz";
     hash = selectSystem {
-      x86_64-linux = "sha256-6wrJDmvZKpi75FGuCxAR5xIOEpkBr2XeII4daVBOzmk=";
-      aarch64-linux = "sha256-ooqwZ6VfTZTh7JAVFrWMqVEcN5QylmHtug0FadenbVo=";
-      aarch64-darwin = "sha256-rR99+jbrFWAFxL4DM65lZvaRN1tE2OWzO3sYey01N/w=";
+      x86_64-linux = "sha256-3BQeGwVIF41+T90Bg517URRlADPcYGRsq7FFk7ZEUh8=";
+      aarch64-linux = "sha256-/wNxjDJJ7EH0bY0fwJQQDxAfUbY4yYu9Si7AJgkUCh0=";
+      aarch64-darwin = "sha256-YzXk51ka8j9hh20qUlz8pwJSFdARF/4ahSZ+Y7BJiOI=";
     };
   };
 

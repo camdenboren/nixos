@@ -6,14 +6,14 @@
 
 stdenv.mkDerivation rec {
   pname = "neural-amp-modeler-lv2";
-  version = "0.2.3";
+  version = "0.2.4";
 
   src = fetchFromGitHub {
     owner = "mikeoliphant";
     repo = "neural-amp-modeler-lv2";
     rev = "v${version}";
     fetchSubmodules = true;
-    hash = "sha256-TkynGmhwnkTqieJNuC+H2rDgxYZ9IFvqukfmtbSj790=";
+    hash = "sha256-4GkTix58jdTm4WlxvPLqoCcTW6jfZaeEn6Enn0j7Wcg=";
   };
 
   cmakeFlags = [

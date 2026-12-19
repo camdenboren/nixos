@@ -6,10 +6,10 @@
 
 stdenv.mkDerivation rec {
   pname = "dxvk-bin";
-  version = "3.2";
+  version = "3.2.1";
   src = fetchurl {
     url = "https://github.com/doitsujin/dxvk/releases/download/v${version}/dxvk-${version}.tar.gz";
-    hash = "sha256-F0Se0hYCN3lxKJ6ymEdQaZglrBusO7+iQmsrug81VpI=";
+    hash = "sha256-GHmJFzOcGJprMQ9/cqUvuFu//DsslHt5NLXSceUiQFw=";
   };
 
   installPhase = ''

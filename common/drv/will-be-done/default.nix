@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "will-be-done";
-  version = "0.16.0";
+  version = "0.17.0";
 
   src = fetchFromGitHub {
     owner = "will-be-done";
     repo = "will-be-done";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UWSIez1BRE4/uU1IkBXXrkJTVXj7N1rXaFljhdkl1tg=";
+    hash = "sha256-L7kejWlP+WtFGoEGOC+KaXZ17DB3EyxOnbCwhkTtauU=";
   };
 
   __structuredAttrs = true;
@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     pnpm = pnpm_11;
     fetcherVersion = 5;
-    hash = "sha256-e/1RWjT95Wby0UAeT6KIsBSpxhZ+gaqJEM0QG6Mug/Q=";
+    hash = "sha256-yFA5REk2cHGF8sWwL+A+fRzIDE5Ox9iReuWEHBWNhpc=";
   };
 
   nativeBuildInputs = [

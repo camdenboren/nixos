@@ -12,12 +12,12 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "drawio";
-  version = "32.8.0";
+  version = "33.0.3";
   src = fetchFromGitHub {
     owner = "jgraph";
     repo = pname;
     rev = "v${version}";
-    hash = "sha256-Lag0W/6C23L+ELBouOfhEBtwUIcgkXABfwMdRVjVOXE=";
+    hash = "sha256-qGlmHgqKiq6mhW2/LCklZM026Qn29f1XyXDBRfzKlXY=";
   };
 
   nativeBuildInputs = [

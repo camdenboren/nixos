@@ -29,6 +29,7 @@ pkgs.testers.runNixOSTest {
       checkOllama = true;
       serviceChecks = [
         "actual"
+        "chisel"
         "dex"
         "homebox"
         "homepage-dashboard"

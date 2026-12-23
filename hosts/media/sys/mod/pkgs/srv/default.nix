@@ -10,6 +10,7 @@
     ./alc-calc.nix
     ./backup.nix
     ./bentopdf.nix
+    ./chisel.nix
     ./epg.nix
     ./fail2ban.nix
     ./homebox.nix

@@ -54,6 +54,10 @@
       url = "github:camdenboren/will-be-done-alerts";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    chisel = {
+      url = "github:camdenboren/chisel";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

@@ -71,6 +71,7 @@ let
     design = "design.${baseDomain}";
     archive = "archive.${baseDomain}";
     unsloth = "unsloth.${baseDomain}";
+    lift = "lift.${baseDomain}";
     syncMain = "sync-main.${baseDomain}";
   };
 
@@ -562,6 +563,7 @@ in
       "alc.${baseDomain}".extraConfig = commonAccess;
       "pdf.${baseDomain}".extraConfig = commonAccess;
       "todo.${baseDomain}".extraConfig = sensitiveAccess;
+      "lift.${baseDomain}".extraConfig = sensitiveAccess;
     };
   };
 

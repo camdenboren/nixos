@@ -27,6 +27,7 @@ defaults, so keep those defaults aligned with this table when changing inputs.
 | `pdf`                   | BentoPDF-managed Nginx vhost                        | [bentopdf.nix](bentopdf.nix); separate from `nginx.nix`'s domain map                                      |
 | `alc`                   | alc-calc-managed Nginx vhost                        | [alc-calc.nix](alc-calc.nix); separate from `nginx.nix`'s domain map, like BentoPDF                       |
 | `box`, `car`, `money`   | Homebox `:7745`, LubeLogger `:5000`, Actual `:4000` | [homebox.nix](homebox.nix), [lubelogger.nix](lubelogger.nix), [actual.nix](actual.nix)                    |
+| `lift`                  | chisel `:8090`                                      | [chisel.nix](chisel.nix); loopback-only PocketBase app, served via chisel's upstream nginx vhost options; sensitive access; per-IP auth rate limiting is built in |
 | `vault`                 | Vaultwarden `:8222`                                 | [vaultwarden.nix](vaultwarden.nix); Nginx vhost and PostgreSQL from the module                            |
 | `ntfy`                  | ntfy `:2586`                                        | [ntfy-sh.nix](ntfy-sh.nix)                                                                                |
 | `sync`                  | Syncthing `127.0.0.1:8384`                          | [Shared Home Manager service](../../../../../../common/usr/mod/pkgs/srv/utils/syncthing.nix)              |
@@ -117,6 +118,10 @@ file.zim` from that directory. Penpot persists assets and PostgreSQL data in
   `pg_dump_local`, `pg_dump_container`, `podman_volume_backup`, `tar_gz_dir`,
   and `tar_zst_dir`. Host-wide documents/media/Cemu jobs are declared in
   [backup.nix](backup.nix) with priority 100 so service exports/dumps run first.
+- Chisel's PocketBase SQLite needs a consistent copy, so its backup job stops
+  the service, tars `/var/lib/chisel` to `Services/chisel.tar.gz`, and restarts
+  it via an EXIT trap; restore by extracting that tarball over a fresh
+  `/var/lib/chisel` owned `chisel:chisel` with mode `0750`.
 - Hotplugging the drive fires a udev rule on its hardware `ID_SERIAL`
   (`backupSerial`) → `backup.service`. Fill that in from
   `udevadm info --query=property --name=/dev/sdX | grep '^ID_SERIAL'` on media

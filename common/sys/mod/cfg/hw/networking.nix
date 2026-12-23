@@ -45,6 +45,7 @@ let
     "sync.home.local"
     "chat.home.local"
     "todo.home.local"
+    "lift.home.local"
     "notes.home.local"
     "image.home.local"
     "money.home.local"

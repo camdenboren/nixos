@@ -27,6 +27,7 @@ let
     gist = "https://gist.${baseDomain}/";
     read = "https://read.${baseDomain}/";
     todo = "https://todo.${baseDomain}/";
+    lift = "https://lift.${baseDomain}/";
     notes = "https://notes.${baseDomain}/";
     media = "https://media.${baseDomain}/";
     image = "https://image.${baseDomain}/";
@@ -40,6 +41,7 @@ let
   };
   icons = {
     alc-calc = "${pkgs.alc-calc-web}/app-icon.png";
+    chisel = "${inputs.chisel}/front/public/logo.svg";
     centhia = "${inputs.chatbot-util}/front/src/assets/logo.png";
     readest = "${inputs.readest-src}/data/icons/readest-book.png";
     omdb-lookup = "${pkgs.fetchurl {
@@ -60,6 +62,7 @@ let
       mkdir -p ${homepageIconsURI}
       mkdir -p ${homepageImagesURI}
       ln -s ${icons.alc-calc} ${homepageIconsURI}/alc-calc.png
+      ln -s ${icons.chisel} ${homepageIconsURI}/chisel.svg
       ln -s ${icons.centhia} ${homepageIconsURI}/centhia.png
       ln -s ${icons.readest} ${homepageIconsURI}/readest.png
       ln -s ${icons.omdb-lookup} ${homepageIconsURI}/omdb-lookup.png
@@ -250,6 +253,13 @@ in
               icon = "actual-budget";
               href = URLs.money;
               siteMonitor = URLs.money;
+            };
+          }
+          {
+            Lift = {
+              icon = "/icons/chisel.svg";
+              href = URLs.lift;
+              siteMonitor = URLs.lift;
             };
           }
         ];

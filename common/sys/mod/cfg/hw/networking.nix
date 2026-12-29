@@ -54,6 +54,35 @@ let
     "unsloth.home.local"
     "sync-main.home.local"
   ];
+
+  # source addresses allowed to reach main's Syncthing sync/discovery ports
+  syncthingPeers = [
+    "192.168.1.78" # media
+    "100.106.23.29" # phone (tailnet)
+  ];
+  iptablesSyncthingRules = lib.concatMapStringsSep "\n" (
+    src:
+    lib.concatMapStringsSep "\n"
+      (
+        { proto, port }:
+        "iptables -C nixos-fw -p ${proto} -s ${src} --dport ${toString port} -j nixos-fw-accept 2>/dev/null || iptables -I nixos-fw 1 -p ${proto} -s ${src} --dport ${toString port} -j nixos-fw-accept"
+      )
+      [
+        {
+          proto = "tcp";
+          port = 22000;
+        }
+        {
+          proto = "udp";
+          port = 22000;
+        }
+        {
+          proto = "udp";
+          port = 21027;
+        }
+      ]
+  ) syncthingPeers;
+  nftSyncthingPeers = lib.concatStringsSep ", " syncthingPeers;
 in
 lib.recursiveUpdate
   # linux-only
@@ -82,11 +111,14 @@ lib.recursiveUpdate
           iptables -C nixos-fw -p tcp -s 192.168.1.78 --dport 8384 -j nixos-fw-accept 2>/dev/null || iptables -I nixos-fw 1 -p tcp -s 192.168.1.78 --dport 8384 -j nixos-fw-accept
           iptables -C nixos-fw -p tcp -s 192.168.1.78 --dport 11434 -j nixos-fw-accept 2>/dev/null || iptables -I nixos-fw 1 -p tcp -s 192.168.1.78 --dport 11434 -j nixos-fw-accept
           iptables -C nixos-fw -p tcp -s 192.168.1.78 --dport 8888 -j nixos-fw-accept 2>/dev/null || iptables -I nixos-fw 1 -p tcp -s 192.168.1.78 --dport 8888 -j nixos-fw-accept
+          ${iptablesSyncthingRules}
         '';
       }
       // lib.optionalAttrs (hostname == "main" && config.networking.nftables.enable) {
         extraInputRules = ''
           ip saddr 192.168.1.78 tcp dport { 8384, 8888, 9090, 11434 } accept
+          ip saddr { ${nftSyncthingPeers} } tcp dport 22000 accept
+          ip saddr { ${nftSyncthingPeers} } udp dport { 21027, 22000 } accept
         '';
       };
 

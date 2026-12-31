@@ -43,6 +43,7 @@ let
     vault = toString 8222;
     photos = toString 2283;
     design = toString 9001;
+    strata = toString 8060;
     archive = toString 9095;
     unsloth = toString 8888;
     homepage = toString 8082;
@@ -60,6 +61,7 @@ let
     draw = "draw.${baseDomain}";
     ntfy = "ntfy.${baseDomain}";
     util = "util.${baseDomain}";
+    lift = "lift.${baseDomain}";
     omdb = "omdb.${baseDomain}";
     read = "read.${baseDomain}";
     notes = "notes.${baseDomain}";
@@ -69,9 +71,9 @@ let
     vault = "vault.${baseDomain}";
     photos = "photos.${baseDomain}";
     design = "design.${baseDomain}";
+    strata = "strata.${baseDomain}";
     archive = "archive.${baseDomain}";
     unsloth = "unsloth.${baseDomain}";
-    lift = "lift.${baseDomain}";
     syncMain = "sync-main.${baseDomain}";
   };
 
@@ -424,6 +426,22 @@ in
         extraConfig = sensitiveAccess;
         locations."/" = {
           proxyPass = "${urls.main}:${ports.unsloth}";
+          proxyWebsockets = true;
+          extraConfig = proxyHeaders + ''
+            proxy_buffering off;
+            proxy_request_buffering off;
+            proxy_read_timeout 600s;
+            proxy_send_timeout 600s;
+          '';
+        };
+      };
+
+      "${domains.strata}" = {
+        forceSSL = true;
+        useACMEHost = baseDomain;
+        extraConfig = sensitiveAccess;
+        locations."/" = {
+          proxyPass = "${urls.main}:${ports.strata}";
           proxyWebsockets = true;
           extraConfig = proxyHeaders + ''
             proxy_buffering off;

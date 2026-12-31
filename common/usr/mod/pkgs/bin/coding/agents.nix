@@ -12,10 +12,26 @@ let
   jsonFormat = pkgs.formats.json { };
   network.api_url = "https://llm.home.local";
   network.api_url2 = "https://unsloth.home.local";
+  network.api_url3 = "https://strata.home.local";
   isVM = lib.hasSuffix "vm" hostname;
   isWork = lib.hasPrefix "mac" hostname;
   isDarwin = lib.hasSuffix "-darwin" system;
   mcp = import ../../../../dot/agents/mcp.nix { inherit pkgs; };
+
+  # inject the url + api key into the strata-cli env so that things like
+  # `strata monitor` work as intended
+  strataCli = pkgs.symlinkJoin {
+    name = "strata-cli-monitor";
+    paths = [ pkgs.strata-cli ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      rm "$out/bin/strata"
+      makeWrapper ${pkgs.strata-cli}/bin/strata "$out/bin/strata" \
+        --run 'export STRATA_URL="${network.api_url3}"' \
+        --run '[ -r /run/secrets/llm-strata ] && export STRATA_API_KEY="$(cat /run/secrets/llm-strata)" || true'
+    '';
+  };
+
   rtkEnv = {
     RTK_TELEMETRY_DISABLED = "true";
     RTK_DB_PATH = "${config.home.homeDirectory}/rtk/history.db";
@@ -191,6 +207,9 @@ in
         bubblewrap
         socat
         wl-clipboard # pi
+      ]
+      ++ lib.optionals (hostname == "main") [
+        strataCli
       ];
 
     file = {
@@ -285,14 +304,14 @@ in
           else if isVM then
             "deepseek-v4.1-flash"
           else
-            "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";
+            "qwen4-35b-a3b-ud-iq4_xs";
         defaultProvider =
           if isWork then
             "openai"
           else if isVM then
             "opencode-go"
           else
-            "unsloth";
+            "strata";
         defaultThinkingLevel = "medium";
         packages = [
           "${pkgs.pi-lsp}/lib/pi-lsp"
@@ -305,13 +324,26 @@ in
 
       models = lib.mkIf (!isWork && !isVM) {
         providers = {
+          strata = {
+            api = "openai-completions";
+            apiKey = "!cat /run/secrets/llm-strata";
+            baseUrl = "${network.api_url3}/v1";
+            models = [
+              {
+                # IQ4_XS hits >150 t/s @ 128k context
+                id = "qwen4-35b-a3b-ud-iq4_xs";
+                name = "Qwen4";
+                reasoning = true;
+              }
+            ];
+          };
           unsloth = {
             api = "openai-completions";
             apiKey = "!cat /run/secrets/llm-unsloth";
             baseUrl = "${network.api_url2}/v1";
             models = [
               {
-                # IQ4_XS hits >50 t/s @ 128k context EVEN WITH apps open
+                # IQ4_XS hits >50 t/s @ 128k context
                 id = "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";
                 name = "Qwen4";
                 reasoning = true;

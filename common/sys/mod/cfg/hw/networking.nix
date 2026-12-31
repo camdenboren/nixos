@@ -51,6 +51,7 @@ let
     "money.home.local"
     "vault.home.local"
     "photos.home.local"
+    "strata.home.local"
     "unsloth.home.local"
     "sync-main.home.local"
   ];
@@ -111,12 +112,13 @@ lib.recursiveUpdate
           iptables -C nixos-fw -p tcp -s 192.168.1.78 --dport 8384 -j nixos-fw-accept 2>/dev/null || iptables -I nixos-fw 1 -p tcp -s 192.168.1.78 --dport 8384 -j nixos-fw-accept
           iptables -C nixos-fw -p tcp -s 192.168.1.78 --dport 11434 -j nixos-fw-accept 2>/dev/null || iptables -I nixos-fw 1 -p tcp -s 192.168.1.78 --dport 11434 -j nixos-fw-accept
           iptables -C nixos-fw -p tcp -s 192.168.1.78 --dport 8888 -j nixos-fw-accept 2>/dev/null || iptables -I nixos-fw 1 -p tcp -s 192.168.1.78 --dport 8888 -j nixos-fw-accept
+          iptables -C nixos-fw -p tcp -s 192.168.1.78 --dport 8060 -j nixos-fw-accept 2>/dev/null || iptables -I nixos-fw 1 -p tcp -s 192.168.1.78 --dport 8060 -j nixos-fw-accept
           ${iptablesSyncthingRules}
         '';
       }
       // lib.optionalAttrs (hostname == "main" && config.networking.nftables.enable) {
         extraInputRules = ''
-          ip saddr 192.168.1.78 tcp dport { 8384, 8888, 9090, 11434 } accept
+          ip saddr 192.168.1.78 tcp dport { 8060, 8384, 8888, 9090, 11434 } accept
           ip saddr { ${nftSyncthingPeers} } tcp dport 22000 accept
           ip saddr { ${nftSyncthingPeers} } udp dport { 21027, 22000 } accept
         '';

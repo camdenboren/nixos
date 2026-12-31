@@ -21,4 +21,13 @@
   };
 
   services.xserver.videoDrivers = [ "nvidia" ];
+
+  # provides lib/libcuda.so.1, libnvidia-ml.so.1, etc. to unpackaged binaries
+  # (like strata's engine)
+  programs.nix-ld = {
+    enable = true;
+    libraries = [
+      config.hardware.nvidia.package
+    ];
+  };
 }

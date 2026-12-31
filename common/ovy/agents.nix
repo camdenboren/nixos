@@ -14,6 +14,7 @@ in
       pi-lsp = prev.callPackage ../drv/pi-lsp { };
       pi-sandbox = prev.callPackage ../drv/pi-sandbox { };
       pi-permission-system = prev.callPackage ../drv/pi-permission-system { };
+      strata-cli = prev.callPackage ../drv/strata-cli { };
     })
   ];
 }

@@ -34,6 +34,12 @@ let
       owner = "camdenboren";
       mode = "0400";
     };
+    llm-strata = {
+      sopsFile = ./llm.yaml;
+      key = "strata";
+      owner = "camdenboren";
+      mode = "0400";
+    };
   };
   secrets =
     {

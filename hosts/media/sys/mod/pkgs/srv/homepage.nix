@@ -35,12 +35,14 @@ let
     vault = "https://vault.${baseDomain}/";
     photos = "https://photos.${baseDomain}/";
     design = "https://design.${baseDomain}/";
+    strata = "https://strata.${baseDomain}/";
     archive = "https://archive.${baseDomain}/";
     unsloth = "https://unsloth.${baseDomain}/";
     syncMain = "https://sync-main.${baseDomain}/";
   };
   icons = {
     alc-calc = "${pkgs.alc-calc-web}/app-icon.png";
+    strata = "${pkgs.strata-cli}/${pkgs.python3.sitePackages}/serve/web/favicon.svg";
     chisel = "${inputs.chisel}/front/public/logo.svg";
     centhia = "${inputs.chatbot-util}/front/src/assets/logo.png";
     readest = "${inputs.readest-src}/data/icons/readest-book.png";
@@ -65,6 +67,7 @@ let
       ln -s ${icons.chisel} ${homepageIconsURI}/chisel.svg
       ln -s ${icons.centhia} ${homepageIconsURI}/centhia.png
       ln -s ${icons.readest} ${homepageIconsURI}/readest.png
+      ln -s ${icons.strata} ${homepageIconsURI}/strata.svg
       ln -s ${icons.omdb-lookup} ${homepageIconsURI}/omdb-lookup.png
       ln -s ${backgrounds.coral} ${homepageImagesURI}/coral.jpg
       ln -s ${backgrounds.nothin} ${homepageImagesURI}/nothin.jpg
@@ -164,6 +167,13 @@ in
               icon = "sh-unsloth";
               href = URLs.unsloth;
               siteMonitor = URLs.unsloth;
+            };
+          }
+          {
+            Strata = {
+              icon = "/icons/strata.svg";
+              href = URLs.strata;
+              siteMonitor = URLs.strata;
             };
           }
           {

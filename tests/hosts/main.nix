@@ -55,6 +55,10 @@ pkgs.testers.runNixOSTest {
     # w/o network access
     home-manager.users.camdenboren.systemd.user.services.unsloth-studio.Install.WantedBy = mkForce [ ];
 
+    # same for strata: no profile until `strata launch` has run (no network
+    # access), and the engine needs a GPU this VM lacks
+    home-manager.users.camdenboren.systemd.user.services.strata.Install.WantedBy = mkForce [ ];
+
     # the InvokeAI container bind-mounts these host paths, and podman refuses
     # to start if they're missing
     systemd.tmpfiles.rules = [

@@ -68,11 +68,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798059020,
-        "narHash": "sha256-2LQ6OBwWhtnpZMgAl1igg7kM5NcxYYl178GbAuBreX4=",
+        "lastModified": 1798835549,
+        "narHash": "sha256-Pi1B1KBJNBEJ64SX8x8sT8a16K0zzyH0EtEjz+HPzs0=",
         "owner": "camdenboren",
         "repo": "chisel",
-        "rev": "1765fc9dad28abae95d2ef8cce35a8b4bab6e1d2",
+        "rev": "e7f485f5486d2969ffeb4270ffae5097fc3b115c",
         "type": "github"
       },
       "original": {
